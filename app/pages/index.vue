@@ -1,5 +1,6 @@
 <script setup lang="ts">
 const { t } = useI18n()
+const { pricingEnabled } = usePricingEnabled()
 
 useSeoMeta({
   title: () => t('seo.title'),
@@ -16,9 +17,12 @@ useSeoMeta({
       <LandingHero />
       <LandingFeatures />
       <LandingMeepy />
+      <LandingShowcase feature="dictation" />
       <LandingPrepare />
+      <LandingShowcase feature="tonight" />
       <LandingCollection />
-      <LandingPricing />
+      <LandingShowcase feature="friends" />
+      <LandingPricing v-if="pricingEnabled" />
       <LandingFaq />
       <LandingDownload />
     </main>

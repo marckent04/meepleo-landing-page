@@ -15,6 +15,8 @@ export default defineNuxtConfig({
       // NUXT_PUBLIC_STORES_ENABLED=true shows the store buttons; otherwise the "get notified" form is shown.
       // Read at `pnpm generate` time for the static build.
       storesEnabled: false,
+      // NUXT_PUBLIC_PRICING_ENABLED=true shows the pricing section and its nav link.
+      pricingEnabled: false,
     },
   },
   // Static site generation (landing page)

@@ -2,7 +2,7 @@
 const { t } = useI18n()
 const { storesEnabled } = useStoresEnabled()
 
-const QUESTIONS = ['friends', 'missing', 'mistakes', 'scoring'] as const
+const QUESTIONS = ['friends', 'dictation', 'tonight', 'missing', 'mistakes', 'scoring'] as const
 
 const questions = computed(() =>
   (storesEnabled.value ? QUESTIONS : (['release', ...QUESTIONS] as const)).map((key) => ({

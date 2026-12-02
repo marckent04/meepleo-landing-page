@@ -6,8 +6,11 @@ const { t } = useI18n()
 const menu = useMenuStore()
 const { isOpen } = storeToRefs(menu)
 const { storesEnabled } = useStoresEnabled()
+const { pricingEnabled } = usePricingEnabled()
 
-const links = computed(() => LANDING_NAV.map((id) => ({ id, label: t(`nav.${id}`) })))
+const links = computed(() =>
+  LANDING_NAV.filter((id) => id !== 'pricing' || pricingEnabled.value).map((id) => ({ id, label: t(`nav.${id}`) })),
+)
 const menuLabel = computed(() => (isOpen.value ? t('nav.closeMenu') : t('nav.openMenu')))
 const ctaLabel = computed(() => (storesEnabled.value ? t('nav.download') : t('nav.notify')))
 </script>

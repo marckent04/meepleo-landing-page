@@ -18,6 +18,16 @@ const features = computed(() =>
     alt: t(`features.${key}.alt`),
   })),
 )
+
+const HIGHLIGHTS = ['scan', 'firstPlayer', 'lastRound', 'sheets'] as const
+
+const highlights = computed(() =>
+  HIGHLIGHTS.map((key) => ({
+    key,
+    title: t(`features.highlights.${key}.title`),
+    text: t(`features.highlights.${key}.text`),
+  })),
+)
 </script>
 
 <template>
@@ -40,6 +50,12 @@ const features = computed(() =>
           <p class="text-ink-muted m-0 text-base leading-[1.55]">{{ feature.text }}</p>
         </div>
       </article>
+    </div>
+    <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4 lg:gap-4">
+      <div v-for="item in highlights" :key="item.key" class="bg-page flex flex-col gap-1.5 rounded-[22px] px-5.5 py-5">
+        <span class="text-navy text-[16.5px] font-semibold">{{ item.title }}</span>
+        <span class="text-ink-muted text-[14.5px] leading-[1.45]">{{ item.text }}</span>
+      </div>
     </div>
   </LandingSection>
 </template>

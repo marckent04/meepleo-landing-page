@@ -1,6 +1,9 @@
 <script setup lang="ts">
 const { t } = useI18n()
 const { storesEnabled } = useStoresEnabled()
+const { pricingEnabled } = usePricingEnabled()
+
+const note = computed(() => (pricingEnabled.value ? t('hero.notePremium') : t('hero.note')))
 </script>
 
 <template>
@@ -24,7 +27,7 @@ const { storesEnabled } = useStoresEnabled()
         </p>
         <template v-if="storesEnabled">
           <LandingStoreButtons />
-          <span class="text-ink-muted text-sm">{{ t('hero.note') }}</span>
+          <span class="text-ink-muted text-sm">{{ note }}</span>
         </template>
         <template v-else>
           <span class="text-teal-ink flex items-center gap-2 self-start text-sm font-semibold">

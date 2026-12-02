@@ -1,5 +1,5 @@
 <script setup lang="ts">
-type Tone = 'page' | 'white' | 'navy'
+type Tone = 'page' | 'white' | 'navy' | 'cream'
 
 interface Props {
   id?: string
@@ -12,6 +12,7 @@ const TONE_CLASSES: Record<Tone, string> = {
   page: 'bg-page',
   white: 'bg-white',
   navy: 'bg-navy',
+  cream: 'bg-cream',
 }
 
 const toneClass = computed(() => TONE_CLASSES[tone])

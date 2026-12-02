@@ -13,6 +13,8 @@ export default {
     label: 'Navigation du site',
     features: 'Fonctionnalités',
     meepy: 'Meepy',
+    dictation: 'Dictée',
+    tonight: 'Ce soir',
     collection: 'Tablée',
     pricing: 'Tarifs',
     faq: 'Questions',
@@ -39,7 +41,8 @@ export default {
     titleLine1: 'Moins de livret,',
     titleLine2: 'plus de jeu.',
     lead: 'Meepleo t’explique la mise en place, répond à tes questions de règles avec Meepy et tient la feuille de score. Tout le monde reste autour de la table.',
-    note: 'Gratuit · iPhone et Android · Premium en option',
+    note: 'Gratuit · iPhone et Android',
+    notePremium: 'Gratuit · iPhone et Android · Premium en option',
     soon: 'Bientôt sur iPhone et Android · gratuit',
     question: 'On compte les cartes recouvertes ?',
     answer: 'Non, seules les cartes visibles comptent.',
@@ -51,9 +54,9 @@ export default {
     title: 'Un compagnon pour toute la partie',
     setup: {
       eyebrow: 'Avant la partie',
-      title: 'La mise en place, pas à pas',
-      text: 'Choisis le nombre de joueurs : Meepleo te dit quoi sortir de la boîte et comment l’installer, étape par étape.',
-      alt: 'Écran de mise en place pas à pas',
+      title: 'Apprends le jeu en 5 minutes',
+      text: 'La mise en place selon le nombre de joueurs, puis le mode prof explique le tour de jeu, étape par étape, à voix haute pour toute la table.',
+      alt: 'Mode prof : une étape du tour de jeu expliquée',
     },
     assistant: {
       eyebrow: 'Pendant',
@@ -64,8 +67,14 @@ export default {
     score: {
       eyebrow: 'À la fin',
       title: 'La feuille de score, sans papier',
-      text: 'Saisis les points de chacun : totaux, classement et vainqueur s’affichent tout seuls, même à 6 joueurs.',
+      text: 'Tape ou dicte les points de chacun : totaux, classement et vainqueur s’affichent tout seuls, et l’appli annonce la dernière manche.',
       alt: 'Écran du classement de la feuille de score',
+    },
+    highlights: {
+      scan: { title: 'Scanne tes boîtes', text: 'Le code-barres suffit pour ajouter un jeu.' },
+      firstPlayer: { title: 'Qui commence ?', text: 'Tirage au sort ou règle du jeu, en un geste.' },
+      lastRound: { title: 'Fin de partie annoncée', text: 'L’appli prévient quand la dernière manche arrive.' },
+      sheets: { title: 'Une feuille par jeu', text: 'Par manche, par catégorie, en équipes ou en coopératif.' },
     },
   },
   meepy: {
@@ -104,6 +113,35 @@ export default {
       source: 'Règles · Fin de partie · Décompte',
     },
   },
+  dictation: {
+    eyebrow: 'Nouveau · Scores à la voix',
+    title: 'Dicte les scores, Meepy fait les comptes',
+    text: 'Plus besoin de passer le téléphone ni de chercher un crayon : annonce les points à voix haute, Meepy remplit la feuille.',
+    point1: '« Paul 4, Zoé 6, Léa 1 » et c’est noté, dans l’ordre que tu veux',
+    point2: 'Quand il hésite (3 ou 13 ?), Meepy te demande au lieu de deviner',
+    point3: 'Le clavier reste là si tu préfères taper',
+    alt: 'Meepy écoute les scores dictés',
+  },
+  tonight: {
+    eyebrow: 'On joue à quoi ce soir ?',
+    title: 'Plus de débat devant l’étagère',
+    text: 'Dis qui joue, l’ambiance et le temps dont vous disposez : Meepy pioche dans tes jeux et propose les meilleurs pour ce soir, avec ses raisons.',
+    point1: 'Les joueurs présents en un tap depuis ta Tablée',
+    point2: 'Ambiance légère ou réflexion, en équipe ou chacun pour soi',
+    point3: 'Il cherche aussi dans les jeux que tes amis apportent',
+    point4: 'Un jeu sorti hier ? « Pas ce soir », et il en propose un autre',
+    alt: 'Écran On joue à quoi ce soir',
+  },
+  friends: {
+    eyebrow: 'Amis',
+    title: 'Vois la ludothèque de tes amis',
+    text: 'Un QR code à table ou un lien par message, et vous êtes amis : chacun voit les jeux de l’autre, ce que vous avez en commun et ce que vous n’avez jamais sorti ensemble.',
+    point1: 'Ajout par QR code ou lien d’invitation',
+    point2: 'Les parties passées se relient à leur compte',
+    point3: 'Une idée de cadeau ? Leurs envies sont là aussi',
+    point4: 'Tu choisis qui voit ta ludothèque',
+    alt: 'Ludothèque d’une amie',
+  },
   prepare: {
     eyebrow: 'Ton jeu n’est pas encore là ?',
     title: 'Meepy le prépare pour toi',
@@ -140,7 +178,7 @@ export default {
     table: {
       eyebrow: 'Tablée',
       title: 'Tes joueurs et tes groupes',
-      text: 'Lance une partie avec « les cousins » en un tap et retrouve qui gagne le plus. Tes amis n’ont pas besoin de l’appli.',
+      text: 'Lance une partie avec « les cousins » en un tap et retrouve qui gagne le plus. Tes joueurs n’ont pas besoin de l’appli pour être à ta table.',
       point1: 'Groupes de joueurs',
       point2: 'Historique des parties',
       alt: 'Écran Tablée : groupes, joueurs et dernières parties',
@@ -185,7 +223,17 @@ export default {
     friends: {
       question: 'Mes amis doivent-ils avoir l’appli ?',
       answer:
-        'Non. Un joueur, c’est juste un nom et une couleur. S’ils ont l’appli, ajoute leur pseudo : vos parties communes apparaîtront aussi chez eux.',
+        'Non. Un joueur, c’est juste un nom et une couleur. S’ils ont l’appli, ajoutez-vous en amis par QR code ou par lien : vos parties communes apparaissent chez chacun, et vous voyez vos ludothèques.',
+    },
+    dictation: {
+      question: 'La dictée des scores marche-t-elle pour tous les jeux ?',
+      answer:
+        'Pour la plupart : la fiche du jeu affiche « Scores à la voix » quand c’est possible. Pour les jeux qui se comptent par catégories, comme 7 Wonders, on saisit au clavier.',
+    },
+    tonight: {
+      question: 'Comment Meepy choisit-il le jeu du soir ?',
+      answer:
+        'Il regarde qui joue, l’ambiance et le temps que tu indiques, puis pioche dans ta ludothèque, et dans celles de tes amis si tu le veux. Chaque proposition vient avec ses raisons.',
     },
     missing: {
       question: 'Et si mon jeu n’est pas encore dans Meepleo ?',

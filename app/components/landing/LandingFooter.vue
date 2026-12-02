@@ -11,7 +11,7 @@ const copyright = computed(() => t('footer.copyright', { year: new Date().getFul
 <template>
   <footer class="border-line bg-page border-t px-5 py-8 lg:px-12 lg:py-10">
     <div class="mx-auto flex max-w-[1200px] flex-col gap-5 lg:flex-row lg:flex-wrap lg:items-center lg:justify-between lg:gap-6">
-      <LandingLogo />
+      <LandingLogo size="small" />
       <nav :aria-label="t('footer.label')" class="flex flex-wrap gap-x-5.5 gap-y-3.5 lg:gap-7">
         <a v-for="link in links" :key="link.key" href="#" class="text-ink hover:text-navy text-[14.5px] no-underline">
           {{ link.label }}

@@ -23,6 +23,6 @@ describe('LandingHeader', () => {
   it('links every section from the navigation', async () => {
     const wrapper = await mountSuspended(LandingHeader)
     const hrefs = wrapper.findAll('#mobile-menu a').map((a) => a.attributes('href'))
-    expect(hrefs).toEqual(['#features', '#meepy', '#collection', '#pricing', '#faq', '#download'])
+    expect(hrefs).toEqual(['#features', '#meepy', '#dictation', '#tonight', '#collection', '#faq', '#download'])
   })
 })
