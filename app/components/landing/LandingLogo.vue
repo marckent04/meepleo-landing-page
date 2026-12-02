@@ -2,9 +2,11 @@
 interface Props {
   /** `default` for the header, `small` for the footer. */
   size?: 'default' | 'small'
+  /** Link target: the top of the landing page by default, the home page elsewhere. */
+  to?: string
 }
 
-const { size = 'default' } = defineProps<Props>()
+const { size = 'default', to = '#top' } = defineProps<Props>()
 const { t } = useI18n()
 
 // Unique per instance: the logo is rendered in both the header and the footer.
@@ -14,7 +16,7 @@ const isSmall = computed(() => size === 'small')
 </script>
 
 <template>
-  <a href="#top" :aria-label="t('brand.home')" class="text-navy flex items-center gap-2.5 no-underline">
+  <NuxtLink :to="to" :aria-label="t('brand.home')" class="text-navy flex items-center gap-2.5 no-underline">
     <svg viewBox="0 0 100 100" aria-hidden="true" class="block shrink-0" :class="isSmall ? 'size-7.5' : 'size-8 lg:size-9'">
       <defs>
         <clipPath :id="clipId">
@@ -40,5 +42,5 @@ const isSmall = computed(() => size === 'small')
     >
       {{ t('brand.name') }}
     </span>
-  </a>
+  </NuxtLink>
 </template>

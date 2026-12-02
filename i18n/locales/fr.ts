@@ -264,4 +264,267 @@ export default {
     contact: 'Contact',
     copyright: '© {year} Meepleo',
   },
+  legal: {
+    backToSite: 'Retour au site',
+    eyebrow: 'Informations légales',
+    updated: 'Dernière mise à jour : {date}',
+    toc: 'Sommaire',
+    summaryTitle: 'L’essentiel en 4 points',
+    seeAlso: 'À lire aussi',
+    labelSeparator: '\u00A0: ',
+  },
+  terms: {
+    seoTitle: 'Conditions d’utilisation · Meepleo',
+    seoDescription: 'Les conditions qui encadrent l’utilisation de l’appli Meepleo et de ce site.',
+    title: 'Conditions d’utilisation',
+    lead: 'Ces conditions encadrent l’utilisation de l’appli Meepleo et de ce site. En créant un compte, tu les acceptes.',
+    summary: {
+      free: 'Meepleo est gratuit, sans publicité.',
+      meepy: 'Meepy t’aide, mais l’arbitre final, c’est votre table.',
+      content: 'Tes parties et ta ludothèque restent à toi.',
+      deletion: 'Tu peux supprimer ton compte quand tu veux.',
+    },
+    sections: {
+      publisher: {
+        title: 'Qui édite Meepleo',
+        text: 'Meepleo est édité par {publisher}, un particulier, à titre non professionnel et non commercial. Contact : {contactEmail}. Les coordonnées de l’hébergeur figurent dans les mentions légales.',
+      },
+      account: {
+        title: 'Ton compte',
+        age: 'Tu dois avoir au moins 15 ans, ou l’accord d’un parent.',
+        accuracy:
+          'Les informations que tu donnes doivent être exactes, et ton mot de passe reste personnel.',
+        single:
+          'Un compte correspond à une personne. Les autres joueurs peuvent être ajoutés à ta Tablée sans compte.',
+      },
+      service: {
+        title: 'Ce que propose Meepleo',
+        text: 'Meepleo t’aide à organiser tes jeux de société : ludothèque, feuilles de score, dictée des scores, mode prof, suggestions de jeux, amis et Tablée. Certaines fonctions évoluent ou peuvent être ajoutées et retirées au fil des versions.',
+      },
+      meepy: {
+        title: 'Meepy et l’intelligence artificielle',
+        generation:
+          'Meepy est un assistant qui génère ses réponses automatiquement à partir des règles des jeux et du déroulé de ta partie. Il peut se tromper ou ne pas connaître une règle précise.',
+        advice:
+          'Ses réponses sont une aide : en cas de doute, le livret officiel du jeu fait foi, et la décision finale revient aux joueurs autour de la table.',
+      },
+      content: {
+        title: 'Tes contenus',
+        ownership:
+          'Tes parties, scores, listes de jeux et questions restent à toi. Tu nous autorises seulement à les utiliser pour faire fonctionner Meepleo, par exemple pour afficher ta ludothèque à tes amis si tu l’as choisi.',
+        conduct:
+          'Tu t’engages à ne pas publier de contenu illégal, insultant ou portant atteinte aux droits d’autres personnes, notamment dans les noms de joueurs et de groupes.',
+      },
+      ip: {
+        title: 'Propriété intellectuelle',
+        app: 'L’appli, son nom, son logo, Meepy et ses illustrations appartiennent à {publisher}.',
+        games:
+          'Les noms des jeux, leurs visuels et leurs règles appartiennent à leurs éditeurs et auteurs respectifs. Les explications de Meepleo sont des résumés pour aider à jouer et ne remplacent pas le livret. Meepleo n’est affilié à aucun éditeur, sauf mention contraire.',
+      },
+      usage: {
+        title: 'Ce qui n’est pas permis',
+        protections: 'Contourner les protections techniques de l’appli.',
+        scraping: 'Copier ou extraire en masse le contenu de Meepleo.',
+        harassment:
+          'Utiliser l’appli pour harceler d’autres personnes ou envoyer des invitations non sollicitées.',
+      },
+      liability: {
+        title: 'Responsabilité',
+        text: 'Nous faisons de notre mieux pour que Meepleo fonctionne bien et sans interruption, mais nous ne pouvons pas le garantir à tout moment. Pense à vérifier les scores importants avant de clore une partie.',
+      },
+      termination: {
+        title: 'Suspension et suppression',
+        account: 'Tu peux supprimer ton compte à tout moment depuis ton profil.',
+        suspension:
+          'Nous pouvons suspendre un compte qui ne respecte pas ces conditions, après t’avoir prévenu sauf en cas d’abus grave.',
+      },
+      changes: {
+        title: 'Modification des conditions',
+        text: 'Nous te prévenons dans l’appli au moins 30 jours avant toute modification importante. Si tu n’es pas d’accord, tu peux supprimer ton compte.',
+      },
+      law: {
+        title: 'Droit applicable et litiges',
+        text: 'Ces conditions sont soumises au droit français. En cas de désaccord, écris-nous d’abord : on cherchera une solution ensemble.',
+      },
+    },
+  },
+  privacy: {
+    seoTitle: 'Politique de confidentialité · Meepleo',
+    seoDescription: 'Quelles données Meepleo utilise, pourquoi, et comment garder la main dessus.',
+    title: 'Politique de confidentialité',
+    lead: 'Meepleo t’aide à jouer : pour ça, l’appli garde ta ludothèque, tes parties et ta Tablée. Voici exactement quelles données on utilise, pourquoi, et comment garder la main dessus.',
+    summary: {
+      noSale: 'On ne vend pas tes données et il n’y a pas de publicité.',
+      voice: 'Ta voix sert à remplir les scores : elle n’est pas conservée.',
+      friends: 'Tes amis voient ta ludothèque seulement si tu le veux.',
+      control: 'Tu peux tout télécharger ou tout supprimer depuis ton profil.',
+    },
+    sections: {
+      controller: {
+        title: 'Qui est responsable de tes données',
+        who: 'Meepleo est édité à titre personnel et non commercial par {publisher}, qui est responsable de tes données.',
+        contact: 'Pour toute question sur tes données : {privacyEmail}.',
+      },
+      data: {
+        title: 'Les données que nous utilisons',
+        account: {
+          label: 'Ton compte',
+          text: 'adresse e-mail, nom affiché, mot de passe chiffré, ou l’identifiant fourni par Google ou Apple si tu te connectes avec eux.',
+        },
+        table: {
+          label: 'Ta Tablée',
+          text: 'les prénoms des joueurs que tu ajoutes, tes parties, les scores et les dates.',
+        },
+        collection: { label: 'Ta ludothèque', text: 'tes jeux, tes envies et tes favoris.' },
+        meepy: {
+          label: 'Tes questions à Meepy',
+          text: 'le texte de la question et le contexte de la partie en cours, pour que la réponse soit juste.',
+        },
+        voice: {
+          label: 'Ta voix',
+          text: 'quand tu dictes les scores : elle est transformée en texte, de préférence directement sur ton téléphone. L’enregistrement n’est jamais conservé.',
+        },
+        camera: {
+          label: 'La caméra',
+          text: 'quand tu scannes une boîte ou un code ami : seul le code lu est utilisé, aucune photo n’est gardée.',
+        },
+        technical: {
+          label: 'Des données techniques',
+          text: 'modèle d’appareil, version de l’appli, rapports de plantage.',
+        },
+        website: {
+          label: 'Sur ce site',
+          text: 'ton e-mail si tu t’inscris pour être prévenu de la sortie.',
+        },
+      },
+      purposes: {
+        title: 'Pourquoi nous les utilisons',
+        purposeHeader: 'Ce qu’on fait',
+        basisHeader: 'Sur quelle base',
+        rows: {
+          service: {
+            purpose: 'Faire fonctionner l’appli : compte, ludothèque, feuilles de score, Tablée',
+            basis: 'L’exécution du service que tu utilises',
+          },
+          meepy: {
+            purpose: 'Répondre à tes questions avec Meepy',
+            basis: 'L’exécution du service',
+          },
+          waitlist: {
+            purpose: 'Te prévenir de la sortie de l’appli',
+            basis: 'Ton consentement, retirable à tout moment',
+          },
+          improve: {
+            purpose: 'Améliorer l’appli et corriger les bugs, à partir de statistiques globales',
+            basis: 'Notre intérêt légitime',
+          },
+          security: {
+            purpose: 'Protéger les comptes et éviter les abus',
+            basis: 'Notre intérêt légitime',
+          },
+        },
+      },
+      friends: {
+        title: 'Ce que voient tes amis',
+        visibility:
+          'Quand tu ajoutes un ami, vous voyez les parties jouées ensemble. Par défaut, il voit aussi ta ludothèque et tes envies : tu peux le désactiver dans Profil › Amis et confidentialité.',
+        email: 'Ton adresse e-mail n’est jamais montrée à tes amis.',
+      },
+      guests: {
+        title: 'Les joueurs sans compte',
+        names:
+          'Tu peux ajouter à ta Tablée des joueurs qui n’ont pas Meepleo. Seul le prénom (ou le surnom) que tu choisis est enregistré, avec leurs scores. N’indique pas d’autres informations sur eux.',
+        linking:
+          'S’ils créent un compte plus tard et acceptent ton invitation, les parties jouées ensemble sont rattachées à leur compte. Tu peux supprimer un joueur à tout moment.',
+      },
+      sharing: {
+        title: 'Avec qui nous les partageons',
+        intro:
+          'Uniquement avec des prestataires qui nous aident à faire tourner Meepleo, et seulement pour ça :',
+        hosting: 'Hébergement des données : {dataHost}, serveurs situés dans l’Union européenne.',
+        ai: 'Assistant Meepy : {aiProvider}, qui traite tes questions sans les utiliser pour entraîner ses modèles.',
+        analytics: 'Mesure d’audience et rapports de plantage : {analyticsTool}.',
+        signIn: 'Apple et Google, si tu te connectes avec leur compte.',
+        transfers:
+          'Si un prestataire est situé hors de l’Union européenne, le transfert est encadré par les clauses contractuelles types de la Commission européenne.',
+      },
+      retention: {
+        title: 'Combien de temps nous les gardons',
+        account:
+          'Ton compte et tes données de jeu : tant que ton compte est actif, puis 30 jours après sa suppression.',
+        meepy: 'Tes questions à Meepy : {meepyRetentionMonths} mois, puis elles sont supprimées.',
+        waitlist:
+          'Ton e-mail de liste d’attente : jusqu’à l’annonce de la sortie, ou jusqu’à ta désinscription.',
+        crashes: 'Les rapports de plantage : {crashRetentionDays} jours.',
+      },
+      rights: {
+        title: 'Tes droits',
+        list: 'Tu peux à tout moment accéder à tes données, les corriger, les supprimer, les récupérer dans un fichier, t’opposer à certains usages ou en limiter l’utilisation. La plupart de ces actions se font directement dans Profil › Mes données.',
+        contact:
+          'Pour le reste, écris-nous à {privacyEmail} : nous répondons sous un mois. Si tu estimes que tes droits ne sont pas respectés, tu peux saisir la CNIL (cnil.fr).',
+      },
+      security: {
+        title: 'Sécurité',
+        text: 'Les échanges entre l’appli et nos serveurs sont chiffrés, les mots de passe sont stockés sous forme chiffrée et l’accès aux données est limité aux personnes qui en ont besoin.',
+      },
+      minors: {
+        title: 'Les plus jeunes',
+        text: 'Meepleo est ouvert à partir de 15 ans. En dessous, l’accord d’un parent est nécessaire pour créer un compte. Les enfants peuvent bien sûr jouer avec toi sans compte, comme joueurs de ta Tablée.',
+      },
+      cookies: {
+        title: 'Cookies sur ce site',
+        text: 'Ce site n’utilise pas de cookies publicitaires. Une mesure d’audience anonyme ({analyticsTool}) nous aide à savoir quelles pages sont lues ; tu peux la refuser dans le bandeau de cookies.',
+      },
+      changes: {
+        title: 'Mises à jour de cette politique',
+        text: 'Si nous changeons quelque chose d’important, nous te prévenons dans l’appli avant que ça s’applique.',
+      },
+    },
+  },
+  contact: {
+    seoTitle: 'Nous contacter · Meepleo',
+    seoDescription:
+      'Un retour, une idée de fonctionnalité, un partenariat ou une suppression de compte : écris-nous.',
+    title: 'Nous contacter',
+    lead: 'Une idée, un souci, un projet ensemble ? Choisis le sujet, on s’occupe du reste.',
+    formLabel: 'Formulaire de contact',
+    topicLegend: 'Ta demande concerne…',
+    topics: {
+      feedback: { title: 'Retour d’utilisation', hint: 'Un avis, un bug, une idée d’amélioration' },
+      feature: { title: 'Demande de fonctionnalité', hint: 'Ce qui manque pour tes soirées' },
+      partnership: { title: 'Partenariat', hint: 'Éditeur, boutique, bar à jeux, presse' },
+      deletion: { title: 'Suppression de compte', hint: 'Effacer ton compte et tes données' },
+    },
+    deletionWarning:
+      'La suppression efface ton compte, ta ludothèque, tes parties et ta Tablée. Elle est définitive après 30 jours.',
+    deletionTipLabel: 'Astuce :',
+    deletionTip: 'tu peux aussi la faire directement dans l’appli, Profil › Mes données.',
+    accountEmailLabel: 'E-mail du compte à supprimer',
+    accountEmailPlaceholder: 'adresse de connexion',
+    accountEmailHelp: 'On t’enverra un lien de confirmation à cette adresse.',
+    nameLabel: 'Ton prénom',
+    optional: '(facultatif)',
+    emailLabel: 'E-mail pour te répondre',
+    emailPlaceholder: "ton{'@'}email.fr",
+    messageLabel: 'Ton message',
+    messagePlaceholder: 'Raconte-nous…',
+    privacyNote: 'Tes informations servent uniquement à te répondre.',
+    privacyLink: 'Confidentialité',
+    submit: 'Envoyer',
+    submitDeletion: 'Demander la suppression',
+    sentTitle: 'Message envoyé, merci !',
+    sentText:
+      'On te répond par e-mail sous 3 jours ouvrés. Pour une suppression de compte, surveille ta boîte : le lien de confirmation arrive dans quelques minutes.',
+    info: {
+      delay: {
+        title: 'Réponse sous 3 jours ouvrés',
+        text: 'On lit tout, même les idées un peu folles.',
+      },
+      rules: {
+        title: 'Une question sur une règle ?',
+        text: 'Demande directement à Meepy dans l’appli : il répond tout de suite.',
+      },
+      email: { title: 'Par e-mail' },
+    },
+  },
 }

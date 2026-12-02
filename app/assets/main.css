@@ -24,6 +24,10 @@
   --color-mint: #e3f2ef;
   --color-mist: #e8edf4;
   --color-mascot: #eef2f6;
+  --color-shade: #f1f3f5;
+  --color-danger: #b3261e;
+  --color-danger-soft: #fbe3e1;
+  --color-danger-line: #e8a39c;
 
   --font-display: 'Outfit', system-ui, sans-serif;
   --font-sans: 'DM Sans', system-ui, sans-serif;

@@ -264,4 +264,262 @@ export default {
     contact: 'Contact',
     copyright: '© {year} Meepleo',
   },
+  legal: {
+    backToSite: 'Back to the site',
+    eyebrow: 'Legal information',
+    updated: 'Last updated: {date}',
+    toc: 'Contents',
+    summaryTitle: 'The essentials in 4 points',
+    seeAlso: 'Read also',
+    labelSeparator: ': ',
+  },
+  terms: {
+    seoTitle: 'Terms of use · Meepleo',
+    seoDescription: 'The terms that govern the use of the Meepleo app and this website.',
+    title: 'Terms of use',
+    lead: 'These terms govern the use of the Meepleo app and this website. By creating an account, you accept them.',
+    summary: {
+      free: 'Meepleo is free, with no ads.',
+      meepy: 'Meepy helps you, but your table has the final say.',
+      content: 'Your games and your library remain yours.',
+      deletion: 'You can delete your account whenever you want.',
+    },
+    sections: {
+      publisher: {
+        title: 'Who publishes Meepleo',
+        text: 'Meepleo is published by {publisher}, a private individual, on a non-professional and non-commercial basis. Contact: {contactEmail}. The host’s details are given in the legal notice.',
+      },
+      account: {
+        title: 'Your account',
+        age: 'You must be at least 15 years old, or have a parent’s consent.',
+        accuracy: 'The information you provide must be accurate, and your password stays personal.',
+        single:
+          'One account is for one person. Other players can be added to your Players without an account.',
+      },
+      service: {
+        title: 'What Meepleo offers',
+        text: 'Meepleo helps you organize your board games: library, score sheets, score dictation, teacher mode, game suggestions, friends and players. Some features change, or may be added and removed from one version to the next.',
+      },
+      meepy: {
+        title: 'Meepy and artificial intelligence',
+        generation:
+          'Meepy is an assistant that generates its answers automatically from the game rules and the course of your game. It can be wrong or not know a specific rule.',
+        advice:
+          'Its answers are there to help: when in doubt, the official rulebook prevails, and the final decision belongs to the players around the table.',
+      },
+      content: {
+        title: 'Your content',
+        ownership:
+          'Your games, scores, game lists and questions remain yours. You only allow us to use them to run Meepleo, for example to show your library to your friends if you chose to.',
+        conduct:
+          'You agree not to post content that is illegal, insulting or infringes other people’s rights, especially in player and group names.',
+      },
+      ip: {
+        title: 'Intellectual property',
+        app: 'The app, its name, its logo, Meepy and its illustrations belong to {publisher}.',
+        games:
+          'Game names, visuals and rules belong to their respective publishers and authors. Meepleo’s explanations are summaries to help you play and do not replace the rulebook. Meepleo is not affiliated with any publisher unless stated otherwise.',
+      },
+      usage: {
+        title: 'What is not allowed',
+        protections: 'Circumventing the app’s technical protections.',
+        scraping: 'Copying or mass-extracting Meepleo’s content.',
+        harassment: 'Using the app to harass other people or send unsolicited invitations.',
+      },
+      liability: {
+        title: 'Liability',
+        text: 'We do our best to keep Meepleo running well and without interruption, but we cannot guarantee it at all times. Remember to check important scores before closing a game.',
+      },
+      termination: {
+        title: 'Suspension and deletion',
+        account: 'You can delete your account at any time from your profile.',
+        suspension:
+          'We may suspend an account that does not follow these terms, after warning you, except in cases of serious abuse.',
+      },
+      changes: {
+        title: 'Changes to these terms',
+        text: 'We notify you in the app at least 30 days before any significant change. If you disagree, you can delete your account.',
+      },
+      law: {
+        title: 'Governing law and disputes',
+        text: 'These terms are governed by French law. If you disagree with something, write to us first: we will look for a solution together.',
+      },
+    },
+  },
+  privacy: {
+    seoTitle: 'Privacy policy · Meepleo',
+    seoDescription: 'What data Meepleo uses, why, and how you stay in control of it.',
+    title: 'Privacy policy',
+    lead: 'Meepleo helps you play: to do that, the app keeps your library, your games and your players. Here is exactly what data we use, why, and how you stay in control of it.',
+    summary: {
+      noSale: 'We don’t sell your data and there are no ads.',
+      voice: 'Your voice is used to fill in scores: it is not kept.',
+      friends: 'Your friends see your library only if you want them to.',
+      control: 'You can download or delete everything from your profile.',
+    },
+    sections: {
+      controller: {
+        title: 'Who is responsible for your data',
+        who: 'Meepleo is published on a personal, non-commercial basis by {publisher}, who is responsible for your data.',
+        contact: 'For any question about your data: {privacyEmail}.',
+      },
+      data: {
+        title: 'The data we use',
+        account: {
+          label: 'Your account',
+          text: 'e-mail address, display name, encrypted password, or the identifier provided by Google or Apple if you sign in with them.',
+        },
+        table: {
+          label: 'Your players',
+          text: 'the first names of the players you add, your games, scores and dates.',
+        },
+        collection: {
+          label: 'Your library',
+          text: 'your games, your wishlist and your favorites.',
+        },
+        meepy: {
+          label: 'Your questions to Meepy',
+          text: 'the text of the question and the context of the current game, so the answer is accurate.',
+        },
+        voice: {
+          label: 'Your voice',
+          text: 'when you dictate scores: it is turned into text, preferably directly on your phone. The recording is never kept.',
+        },
+        camera: {
+          label: 'The camera',
+          text: 'when you scan a box or a friend code: only the code read is used, no photo is kept.',
+        },
+        technical: { label: 'Technical data', text: 'device model, app version, crash reports.' },
+        website: {
+          label: 'On this website',
+          text: 'your e-mail if you sign up to be notified of the release.',
+        },
+      },
+      purposes: {
+        title: 'Why we use it',
+        purposeHeader: 'What we do',
+        basisHeader: 'Legal basis',
+        rows: {
+          service: {
+            purpose: 'Running the app: account, library, score sheets, players',
+            basis: 'Performance of the service you use',
+          },
+          meepy: {
+            purpose: 'Answering your questions with Meepy',
+            basis: 'Performance of the service',
+          },
+          waitlist: {
+            purpose: 'Notifying you of the app’s release',
+            basis: 'Your consent, which you can withdraw at any time',
+          },
+          improve: {
+            purpose: 'Improving the app and fixing bugs, based on aggregate statistics',
+            basis: 'Our legitimate interest',
+          },
+          security: {
+            purpose: 'Protecting accounts and preventing abuse',
+            basis: 'Our legitimate interest',
+          },
+        },
+      },
+      friends: {
+        title: 'What your friends see',
+        visibility:
+          'When you add a friend, you both see the games played together. By default, they also see your library and wishlist: you can turn this off in Profile › Friends and privacy.',
+        email: 'Your e-mail address is never shown to your friends.',
+      },
+      guests: {
+        title: 'Players without an account',
+        names:
+          'You can add players who don’t have Meepleo to your Players. Only the first name (or nickname) you choose is saved, along with their scores. Don’t enter any other information about them.',
+        linking:
+          'If they create an account later and accept your invitation, the games played together are linked to their account. You can delete a player at any time.',
+      },
+      sharing: {
+        title: 'Who we share it with',
+        intro: 'Only with service providers that help us run Meepleo, and only for that purpose:',
+        hosting: 'Data hosting: {dataHost}, with servers located in the European Union.',
+        ai: 'Meepy assistant: {aiProvider}, which processes your questions without using them to train its models.',
+        analytics: 'Audience measurement and crash reports: {analyticsTool}.',
+        signIn: 'Apple and Google, if you sign in with their account.',
+        transfers:
+          'If a provider is located outside the European Union, the transfer is governed by the European Commission’s standard contractual clauses.',
+      },
+      retention: {
+        title: 'How long we keep it',
+        account:
+          'Your account and game data: as long as your account is active, then 30 days after it is deleted.',
+        meepy: 'Your questions to Meepy: {meepyRetentionMonths} months, then they are deleted.',
+        waitlist: 'Your waitlist e-mail: until the release is announced, or until you unsubscribe.',
+        crashes: 'Crash reports: {crashRetentionDays} days.',
+      },
+      rights: {
+        title: 'Your rights',
+        list: 'At any time, you can access your data, correct it, delete it, get it in a file, object to certain uses or restrict its use. Most of these actions can be done directly in Profile › My data.',
+        contact:
+          'For anything else, write to us at {privacyEmail}: we reply within one month. If you believe your rights are not respected, you can lodge a complaint with the CNIL (cnil.fr).',
+      },
+      security: {
+        title: 'Security',
+        text: 'Exchanges between the app and our servers are encrypted, passwords are stored encrypted and access to data is limited to the people who need it.',
+      },
+      minors: {
+        title: 'Younger users',
+        text: 'Meepleo is open from age 15. Below that, a parent’s consent is required to create an account. Children can of course play with you without an account, as one of your players.',
+      },
+      cookies: {
+        title: 'Cookies on this website',
+        text: 'This website does not use advertising cookies. Anonymous audience measurement ({analyticsTool}) helps us know which pages are read; you can refuse it in the cookie banner.',
+      },
+      changes: {
+        title: 'Updates to this policy',
+        text: 'If we change something important, we notify you in the app before it applies.',
+      },
+    },
+  },
+  contact: {
+    seoTitle: 'Contact us · Meepleo',
+    seoDescription: 'Feedback, a feature idea, a partnership or an account deletion: write to us.',
+    title: 'Contact us',
+    lead: 'An idea, a problem, a project together? Pick the topic, we’ll take care of the rest.',
+    formLabel: 'Contact form',
+    topicLegend: 'Your request is about…',
+    topics: {
+      feedback: { title: 'Feedback', hint: 'An opinion, a bug, an idea for improvement' },
+      feature: { title: 'Feature request', hint: 'What’s missing for your game nights' },
+      partnership: { title: 'Partnership', hint: 'Publisher, shop, board game café, press' },
+      deletion: { title: 'Account deletion', hint: 'Erase your account and your data' },
+    },
+    deletionWarning:
+      'Deletion erases your account, your library, your games and your players. It becomes permanent after 30 days.',
+    deletionTipLabel: 'Tip:',
+    deletionTip: 'you can also do it directly in the app, Profile › My data.',
+    accountEmailLabel: 'E-mail of the account to delete',
+    accountEmailPlaceholder: 'sign-in address',
+    accountEmailHelp: 'We’ll send a confirmation link to this address.',
+    nameLabel: 'Your first name',
+    optional: '(optional)',
+    emailLabel: 'E-mail for our reply',
+    emailPlaceholder: "you{'@'}email.com",
+    messageLabel: 'Your message',
+    messagePlaceholder: 'Tell us…',
+    privacyNote: 'Your information is only used to reply to you.',
+    privacyLink: 'Privacy',
+    submit: 'Send',
+    submitDeletion: 'Request deletion',
+    sentTitle: 'Message sent, thank you!',
+    sentText:
+      'We’ll reply by e-mail within 3 business days. For an account deletion, keep an eye on your inbox: the confirmation link arrives within a few minutes.',
+    info: {
+      delay: {
+        title: 'Reply within 3 business days',
+        text: 'We read everything, even the slightly crazy ideas.',
+      },
+      rules: {
+        title: 'A question about a rule?',
+        text: 'Ask Meepy directly in the app: it answers right away.',
+      },
+      email: { title: 'By e-mail' },
+    },
+  },
 }

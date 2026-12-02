@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 
-export type IconName = 'check' | 'phone' | 'menu' | 'close' | 'warning' | 'book'
+export type IconName = 'check' | 'phone' | 'menu' | 'close' | 'warning' | 'book' | 'chevronLeft' | 'chevronRight'
 
 interface Props {
   name: IconName
@@ -18,6 +18,8 @@ const PATHS: Record<IconName, string[]> = {
   close: ['M6 6l12 12M18 6L6 18'],
   warning: ['M12 3l9 16H3z', 'M12 10v4'],
   book: ['M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM19 19v2H6'],
+  chevronLeft: ['M15 6l-6 6 6 6'],
+  chevronRight: ['M9 6l6 6-6 6'],
 }
 
 const paths = computed(() => PATHS[name])
