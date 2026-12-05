@@ -40,12 +40,12 @@ const documentKeys = (name: LegalDocumentName): string[] => {
 
 // Locale messages may be precompiled to objects by @nuxtjs/i18n here, so only presence is checked.
 describe('legal documents', () => {
-  it.each(['terms', 'privacy'] as const)('only reference existing messages (%s)', (name) => {
+  it.each(['terms', 'privacy', 'legalNotice'] as const)('only reference existing messages (%s)', (name) => {
     const missing = documentKeys(name).filter((key) => lookup(key) === undefined)
     expect(missing).toEqual([])
   })
 
-  it.each(['terms', 'privacy'] as const)('use unique section ids (%s)', (name) => {
+  it.each(['terms', 'privacy', 'legalNotice'] as const)('use unique section ids (%s)', (name) => {
     const ids = LEGAL_DOCUMENTS[name].sections.map((section) => section.id)
     expect(new Set(ids).size).toBe(ids.length)
   })

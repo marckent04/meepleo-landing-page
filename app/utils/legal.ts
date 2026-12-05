@@ -18,22 +18,26 @@ export interface LegalDocument {
   sections: readonly LegalSection[]
 }
 
-export type LegalDocumentName = 'terms' | 'privacy'
+export type LegalDocumentName = 'terms' | 'privacy' | 'legalNotice'
 
-/**
- * Facts interpolated into the legal texts.
- * TODO: replace every bracketed placeholder (and confirm the e-mail addresses and durations) before going live.
- */
+/** Route of each legal document. */
+export const LEGAL_PATHS: Record<LegalDocumentName, string> = {
+  terms: '/terms',
+  privacy: '/privacy',
+  legalNotice: '/legal-notice',
+}
+
+/** Facts interpolated into the legal texts. */
 export const LEGAL_INFO = {
-  publisher: '[Prénom Nom]',
-  updatedAt: '[date]',
+  publisher: 'Marc-Henry Nanguy',
+  /** ISO date, formatted per locale. */
+  updatedAt: '2026-12-02',
   contactEmail: 'contact@meepleo.app',
-  privacyEmail: 'confidentialite@meepleo.app',
-  dataHost: '[hosting provider]',
-  aiProvider: '[AI model provider]',
-  analyticsTool: '[analytics tool]',
-  meepyRetentionMonths: 6,
-  crashRetentionDays: 90,
+  privacyEmail: 'privacy@meepleo.app',
+  dataHost: 'Google Cloud (Firebase)',
+  aiProvider: 'Anthropic (Claude)',
+  siteHost: 'Google Ireland Limited (Firebase Hosting)',
+  meepyRetentionMonths: 3,
 } as const
 
 export const TERMS_DOCUMENT: LegalDocument = {
@@ -128,13 +132,13 @@ export const PRIVACY_DOCUMENT: LegalDocument = {
       id: 'sharing',
       blocks: [
         { kind: 'paragraph', key: 'intro' },
-        { kind: 'list', items: ['hosting', 'ai', 'analytics', 'signIn'] },
+        { kind: 'list', items: ['hosting', 'ai', 'signIn'] },
         { kind: 'paragraph', key: 'transfers' },
       ],
     },
     {
       id: 'retention',
-      blocks: [{ kind: 'list', items: ['account', 'meepy', 'waitlist', 'crashes'] }],
+      blocks: [{ kind: 'list', items: ['account', 'meepy', 'waitlist'] }],
     },
     {
       id: 'rights',
@@ -150,7 +154,24 @@ export const PRIVACY_DOCUMENT: LegalDocument = {
   ],
 }
 
+export const LEGAL_NOTICE_DOCUMENT: LegalDocument = {
+  summary: [],
+  sections: [
+    {
+      id: 'publisher',
+      blocks: [
+        { kind: 'paragraph', key: 'text' },
+        { kind: 'paragraph', key: 'contact' },
+      ],
+    },
+    { id: 'director', blocks: [{ kind: 'paragraph', key: 'text' }] },
+    { id: 'hosting', blocks: [{ kind: 'paragraph', key: 'text' }] },
+    { id: 'data', blocks: [{ kind: 'paragraph', key: 'text' }] },
+  ],
+}
+
 export const LEGAL_DOCUMENTS: Record<LegalDocumentName, LegalDocument> = {
   terms: TERMS_DOCUMENT,
   privacy: PRIVACY_DOCUMENT,
+  legalNotice: LEGAL_NOTICE_DOCUMENT,
 }

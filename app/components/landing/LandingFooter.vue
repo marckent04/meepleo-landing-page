@@ -8,9 +8,8 @@ const { logoTo = '#top' } = defineProps<Props>()
 const { t } = useI18n()
 const localePath = useLocalePath()
 
-// TODO: add a page for the legal notice ("mentions légales"); it has no route yet.
 const LEGAL_LINKS = [
-  { key: 'legal', path: null },
+  { key: 'legal', path: '/legal-notice' },
   { key: 'privacy', path: '/privacy' },
   { key: 'terms', path: '/terms' },
   { key: 'contact', path: '/contact' },
@@ -20,7 +19,7 @@ const links = computed(() =>
   LEGAL_LINKS.map(({ key, path }) => ({
     key,
     label: t(`footer.${key}`),
-    to: path ? localePath(path) : null,
+    to: localePath(path),
   })),
 )
 const copyright = computed(() => t('footer.copyright', { year: new Date().getFullYear() }))
@@ -33,19 +32,15 @@ const copyright = computed(() => t('footer.copyright', { year: new Date().getFul
     >
       <LandingLogo size="small" :to="logoTo" />
       <nav :aria-label="t('footer.label')" class="flex flex-wrap gap-x-5.5 gap-y-3.5 lg:gap-7">
-        <template v-for="link in links" :key="link.key">
-          <NuxtLink
-            v-if="link.to"
-            :to="link.to"
-            class="text-ink hover:text-navy text-[14.5px] no-underline"
-            exact-active-class="text-navy! font-semibold underline!"
-          >
-            {{ link.label }}
-          </NuxtLink>
-          <a v-else href="#" class="text-ink hover:text-navy text-[14.5px] no-underline">{{
-            link.label
-          }}</a>
-        </template>
+        <NuxtLink
+          v-for="link in links"
+          :key="link.key"
+          :to="link.to"
+          class="text-ink hover:text-navy text-[14.5px] no-underline"
+          exact-active-class="text-navy! font-semibold underline!"
+        >
+          {{ link.label }}
+        </NuxtLink>
       </nav>
       <span class="text-ink-muted text-sm">{{ copyright }}</span>
     </div>

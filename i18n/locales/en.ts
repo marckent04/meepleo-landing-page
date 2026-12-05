@@ -72,9 +72,18 @@ export default {
     },
     highlights: {
       scan: { title: 'Scan your boxes', text: 'The barcode is all it takes to add a game.' },
-      firstPlayer: { title: 'Who goes first?', text: 'Random draw or the game’s own rule, in one tap.' },
-      lastRound: { title: 'End of game announced', text: 'The app lets you know when the last round is coming.' },
-      sheets: { title: 'A sheet for every game', text: 'By round, by category, in teams or cooperative.' },
+      firstPlayer: {
+        title: 'Who goes first?',
+        text: 'Random draw or the game’s own rule, in one tap.',
+      },
+      lastRound: {
+        title: 'End of game announced',
+        text: 'The app lets you know when the last round is coming.',
+      },
+      sheets: {
+        title: 'A sheet for every game',
+        text: 'By round, by category, in teams or cooperative.',
+      },
     },
   },
   meepy: {
@@ -197,14 +206,14 @@ export default {
       feature2: 'Setup and rules for every game',
       feature3: 'Score sheet and standings',
       feature4: 'Players, groups and history',
-      feature5: 'Meepy: [N] questions per month',
+      feature5: 'Meepy: a limited number of questions per month',
       cta: 'Download',
     },
     premium: {
       name: 'Premium',
       badge: 'Premium',
-      price: '[PRICE]',
-      period: '/ month',
+      price: 'Coming soon',
+      period: '',
       text: 'For tables that play often.',
       feature1: 'Everything in Free',
       feature2: 'Unlimited Meepy',
@@ -218,7 +227,8 @@ export default {
     title: 'Questions we get asked',
     release: {
       question: 'When will the app be available?',
-      answer: 'Soon, on iPhone and Android. Leave your e-mail above: we’ll let you know on release day.',
+      answer:
+        'Soon, on iPhone and Android. Leave your e-mail above: we’ll let you know on release day.',
     },
     friends: {
       question: 'Do my friends need the app?',
@@ -254,7 +264,8 @@ export default {
   download: {
     title: 'Ready for the next game?',
     text: 'Download Meepleo, add your games, and let Meepy referee.',
-    soonText: 'Meepleo is coming soon to iPhone and Android. Leave your e-mail: we’ll let you know on release day.',
+    soonText:
+      'Meepleo is coming soon to iPhone and Android. Leave your e-mail: we’ll let you know on release day.',
   },
   footer: {
     label: 'Legal links',
@@ -332,7 +343,7 @@ export default {
       },
       termination: {
         title: 'Suspension and deletion',
-        account: 'You can delete your account at any time from your profile.',
+        account: 'You can ask for your account to be deleted at any time from the Contact page.',
         suspension:
           'We may suspend an account that does not follow these terms, after warning you, except in cases of serious abuse.',
       },
@@ -355,7 +366,7 @@ export default {
       noSale: 'We don’t sell your data and there are no ads.',
       voice: 'Your voice is used to fill in scores: it is not kept.',
       friends: 'Your friends see your library only if you want them to.',
-      control: 'You can download or delete everything from your profile.',
+      control: 'You can get or delete all your data on request.',
     },
     sections: {
       controller: {
@@ -367,7 +378,7 @@ export default {
         title: 'The data we use',
         account: {
           label: 'Your account',
-          text: 'e-mail address, display name, encrypted password, or the identifier provided by Google or Apple if you sign in with them.',
+          text: 'e-mail address, display name, encrypted password, or the identifier provided by Google if you sign in with your Google account.',
         },
         table: {
           label: 'Your players',
@@ -389,7 +400,7 @@ export default {
           label: 'The camera',
           text: 'when you scan a box or a friend code: only the code read is used, no photo is kept.',
         },
-        technical: { label: 'Technical data', text: 'device model, app version, crash reports.' },
+        technical: { label: 'Technical data', text: 'device model and app version.' },
         website: {
           label: 'On this website',
           text: 'your e-mail if you sign up to be notified of the release.',
@@ -413,7 +424,7 @@ export default {
             basis: 'Your consent, which you can withdraw at any time',
           },
           improve: {
-            purpose: 'Improving the app and fixing bugs, based on aggregate statistics',
+            purpose: 'Fixing bugs and improving the app',
             basis: 'Our legitimate interest',
           },
           security: {
@@ -425,7 +436,7 @@ export default {
       friends: {
         title: 'What your friends see',
         visibility:
-          'When you add a friend, you both see the games played together. By default, they also see your library and wishlist: you can turn this off in Profile › Friends and privacy.',
+          'When you add a friend, you both see the games played together. By default, they also see your library and wishlist: you can turn this off in the app settings.',
         email: 'Your e-mail address is never shown to your friends.',
       },
       guests: {
@@ -440,8 +451,7 @@ export default {
         intro: 'Only with service providers that help us run Meepleo, and only for that purpose:',
         hosting: 'Data hosting: {dataHost}, with servers located in the European Union.',
         ai: 'Meepy assistant: {aiProvider}, which processes your questions without using them to train its models.',
-        analytics: 'Audience measurement and crash reports: {analyticsTool}.',
-        signIn: 'Apple and Google, if you sign in with their account.',
+        signIn: 'Google, if you sign in with your Google account.',
         transfers:
           'If a provider is located outside the European Union, the transfer is governed by the European Commission’s standard contractual clauses.',
       },
@@ -451,13 +461,12 @@ export default {
           'Your account and game data: as long as your account is active, then 30 days after it is deleted.',
         meepy: 'Your questions to Meepy: {meepyRetentionMonths} months, then they are deleted.',
         waitlist: 'Your waitlist e-mail: until the release is announced, or until you unsubscribe.',
-        crashes: 'Crash reports: {crashRetentionDays} days.',
       },
       rights: {
         title: 'Your rights',
-        list: 'At any time, you can access your data, correct it, delete it, get it in a file, object to certain uses or restrict its use. Most of these actions can be done directly in Profile › My data.',
+        list: 'At any time, you can access your data, correct it, delete it, get it in a file, object to certain uses or restrict its use.',
         contact:
-          'For anything else, write to us at {privacyEmail}: we reply within one month. If you believe your rights are not respected, you can lodge a complaint with the CNIL (cnil.fr).',
+          'To do so, write to us at {privacyEmail}: we reply within one month. If you believe your rights are not respected, you can lodge a complaint with the CNIL (cnil.fr).',
       },
       security: {
         title: 'Security',
@@ -469,11 +478,36 @@ export default {
       },
       cookies: {
         title: 'Cookies on this website',
-        text: 'This website does not use advertising cookies. Anonymous audience measurement ({analyticsTool}) helps us know which pages are read; you can refuse it in the cookie banner.',
+        text: 'This website uses neither advertising cookies nor audience measurement. It only keeps your preferred language in a technical cookie, which does not require your consent.',
       },
       changes: {
         title: 'Updates to this policy',
         text: 'If we change something important, we notify you in the app before it applies.',
+      },
+    },
+  },
+  legalNotice: {
+    seoTitle: 'Legal notice · Meepleo',
+    seoDescription: 'Who publishes Meepleo and who hosts this website.',
+    title: 'Legal notice',
+    lead: 'Information about the publisher and the host of this website, as required by the French law on confidence in the digital economy (LCEN).',
+    sections: {
+      publisher: {
+        title: 'Publisher',
+        text: 'This website and the Meepleo app are published by {publisher}, a private individual, on a non-professional basis. As allowed by article 6 of the LCEN, their personal contact details have been provided to the host.',
+        contact: 'Contact: {contactEmail}.',
+      },
+      director: {
+        title: 'Publication director',
+        text: '{publisher}.',
+      },
+      hosting: {
+        title: 'Hosting',
+        text: 'This website is hosted by {siteHost}, Gordon House, Barrow Street, Dublin 4, Ireland.',
+      },
+      data: {
+        title: 'Personal data',
+        text: 'To find out what data we use and how to exercise your rights, read the privacy policy or write to {privacyEmail}.',
       },
     },
   },
@@ -493,7 +527,7 @@ export default {
     deletionWarning:
       'Deletion erases your account, your library, your games and your players. It becomes permanent after 30 days.',
     deletionTipLabel: 'Tip:',
-    deletionTip: 'you can also do it directly in the app, Profile › My data.',
+    deletionTip: 'you will also be able to do it directly in the app.',
     accountEmailLabel: 'E-mail of the account to delete',
     accountEmailPlaceholder: 'sign-in address',
     accountEmailHelp: 'We’ll send a confirmation link to this address.',
@@ -509,10 +543,10 @@ export default {
     submitDeletion: 'Request deletion',
     sentTitle: 'Message sent, thank you!',
     sentText:
-      'We’ll reply by e-mail within 3 business days. For an account deletion, keep an eye on your inbox: the confirmation link arrives within a few minutes.',
+      'We’ll reply by e-mail within a week. For an account deletion, keep an eye on your inbox: the confirmation link arrives within a few minutes.',
     info: {
       delay: {
-        title: 'Reply within 3 business days',
+        title: 'Reply within a week',
         text: 'We read everything, even the slightly crazy ideas.',
       },
       rules: {

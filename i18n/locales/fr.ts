@@ -72,9 +72,18 @@ export default {
     },
     highlights: {
       scan: { title: 'Scanne tes boîtes', text: 'Le code-barres suffit pour ajouter un jeu.' },
-      firstPlayer: { title: 'Qui commence ?', text: 'Tirage au sort ou règle du jeu, en un geste.' },
-      lastRound: { title: 'Fin de partie annoncée', text: 'L’appli prévient quand la dernière manche arrive.' },
-      sheets: { title: 'Une feuille par jeu', text: 'Par manche, par catégorie, en équipes ou en coopératif.' },
+      firstPlayer: {
+        title: 'Qui commence ?',
+        text: 'Tirage au sort ou règle du jeu, en un geste.',
+      },
+      lastRound: {
+        title: 'Fin de partie annoncée',
+        text: 'L’appli prévient quand la dernière manche arrive.',
+      },
+      sheets: {
+        title: 'Une feuille par jeu',
+        text: 'Par manche, par catégorie, en équipes ou en coopératif.',
+      },
     },
   },
   meepy: {
@@ -197,14 +206,14 @@ export default {
       feature2: 'Mise en place et règles de chaque jeu',
       feature3: 'Feuille de score et classement',
       feature4: 'Joueurs, groupes et historique',
-      feature5: 'Meepy : [N] questions par mois',
+      feature5: 'Meepy : un nombre limité de questions par mois',
       cta: 'Télécharger',
     },
     premium: {
       name: 'Premium',
       badge: 'Premium',
-      price: '[PRIX]',
-      period: '/ mois',
+      price: 'Bientôt',
+      period: '',
       text: 'Pour les tables qui jouent souvent.',
       feature1: 'Tout ce qui est gratuit',
       feature2: 'Meepy sans limite',
@@ -218,7 +227,8 @@ export default {
     title: 'Les questions qu’on nous pose',
     release: {
       question: 'Quand l’appli sera-t-elle disponible ?',
-      answer: 'Bientôt, sur iPhone et Android. Laisse ton e-mail plus haut : on te prévient le jour de la sortie.',
+      answer:
+        'Bientôt, sur iPhone et Android. Laisse ton e-mail plus haut : on te prévient le jour de la sortie.',
     },
     friends: {
       question: 'Mes amis doivent-ils avoir l’appli ?',
@@ -254,7 +264,8 @@ export default {
   download: {
     title: 'Prêt pour la prochaine partie ?',
     text: 'Télécharge Meepleo, ajoute tes jeux, et laisse Meepy arbitrer.',
-    soonText: 'Meepleo arrive bientôt sur iPhone et Android. Laisse ton e-mail : on te prévient le jour de la sortie.',
+    soonText:
+      'Meepleo arrive bientôt sur iPhone et Android. Laisse ton e-mail : on te prévient le jour de la sortie.',
   },
   footer: {
     label: 'Liens légaux',
@@ -334,7 +345,8 @@ export default {
       },
       termination: {
         title: 'Suspension et suppression',
-        account: 'Tu peux supprimer ton compte à tout moment depuis ton profil.',
+        account:
+          'Tu peux demander la suppression de ton compte à tout moment depuis la page Contact.',
         suspension:
           'Nous pouvons suspendre un compte qui ne respecte pas ces conditions, après t’avoir prévenu sauf en cas d’abus grave.',
       },
@@ -357,7 +369,7 @@ export default {
       noSale: 'On ne vend pas tes données et il n’y a pas de publicité.',
       voice: 'Ta voix sert à remplir les scores : elle n’est pas conservée.',
       friends: 'Tes amis voient ta ludothèque seulement si tu le veux.',
-      control: 'Tu peux tout télécharger ou tout supprimer depuis ton profil.',
+      control: 'Tu peux récupérer ou supprimer toutes tes données sur simple demande.',
     },
     sections: {
       controller: {
@@ -369,7 +381,7 @@ export default {
         title: 'Les données que nous utilisons',
         account: {
           label: 'Ton compte',
-          text: 'adresse e-mail, nom affiché, mot de passe chiffré, ou l’identifiant fourni par Google ou Apple si tu te connectes avec eux.',
+          text: 'adresse e-mail, nom affiché, mot de passe chiffré, ou l’identifiant fourni par Google si tu te connectes avec ton compte Google.',
         },
         table: {
           label: 'Ta Tablée',
@@ -390,7 +402,7 @@ export default {
         },
         technical: {
           label: 'Des données techniques',
-          text: 'modèle d’appareil, version de l’appli, rapports de plantage.',
+          text: 'modèle d’appareil et version de l’appli.',
         },
         website: {
           label: 'Sur ce site',
@@ -415,7 +427,7 @@ export default {
             basis: 'Ton consentement, retirable à tout moment',
           },
           improve: {
-            purpose: 'Améliorer l’appli et corriger les bugs, à partir de statistiques globales',
+            purpose: 'Corriger les bugs et améliorer l’appli',
             basis: 'Notre intérêt légitime',
           },
           security: {
@@ -427,7 +439,7 @@ export default {
       friends: {
         title: 'Ce que voient tes amis',
         visibility:
-          'Quand tu ajoutes un ami, vous voyez les parties jouées ensemble. Par défaut, il voit aussi ta ludothèque et tes envies : tu peux le désactiver dans Profil › Amis et confidentialité.',
+          'Quand tu ajoutes un ami, vous voyez les parties jouées ensemble. Par défaut, il voit aussi ta ludothèque et tes envies : tu peux le désactiver dans les réglages de l’appli.',
         email: 'Ton adresse e-mail n’est jamais montrée à tes amis.',
       },
       guests: {
@@ -443,8 +455,7 @@ export default {
           'Uniquement avec des prestataires qui nous aident à faire tourner Meepleo, et seulement pour ça :',
         hosting: 'Hébergement des données : {dataHost}, serveurs situés dans l’Union européenne.',
         ai: 'Assistant Meepy : {aiProvider}, qui traite tes questions sans les utiliser pour entraîner ses modèles.',
-        analytics: 'Mesure d’audience et rapports de plantage : {analyticsTool}.',
-        signIn: 'Apple et Google, si tu te connectes avec leur compte.',
+        signIn: 'Google, si tu te connectes avec ton compte Google.',
         transfers:
           'Si un prestataire est situé hors de l’Union européenne, le transfert est encadré par les clauses contractuelles types de la Commission européenne.',
       },
@@ -455,13 +466,12 @@ export default {
         meepy: 'Tes questions à Meepy : {meepyRetentionMonths} mois, puis elles sont supprimées.',
         waitlist:
           'Ton e-mail de liste d’attente : jusqu’à l’annonce de la sortie, ou jusqu’à ta désinscription.',
-        crashes: 'Les rapports de plantage : {crashRetentionDays} jours.',
       },
       rights: {
         title: 'Tes droits',
-        list: 'Tu peux à tout moment accéder à tes données, les corriger, les supprimer, les récupérer dans un fichier, t’opposer à certains usages ou en limiter l’utilisation. La plupart de ces actions se font directement dans Profil › Mes données.',
+        list: 'Tu peux à tout moment accéder à tes données, les corriger, les supprimer, les récupérer dans un fichier, t’opposer à certains usages ou en limiter l’utilisation.',
         contact:
-          'Pour le reste, écris-nous à {privacyEmail} : nous répondons sous un mois. Si tu estimes que tes droits ne sont pas respectés, tu peux saisir la CNIL (cnil.fr).',
+          'Pour cela, écris-nous à {privacyEmail} : nous répondons sous un mois. Si tu estimes que tes droits ne sont pas respectés, tu peux saisir la CNIL (cnil.fr).',
       },
       security: {
         title: 'Sécurité',
@@ -473,11 +483,36 @@ export default {
       },
       cookies: {
         title: 'Cookies sur ce site',
-        text: 'Ce site n’utilise pas de cookies publicitaires. Une mesure d’audience anonyme ({analyticsTool}) nous aide à savoir quelles pages sont lues ; tu peux la refuser dans le bandeau de cookies.',
+        text: 'Ce site n’utilise ni cookie publicitaire ni mesure d’audience. Il garde seulement ta langue préférée dans un cookie technique, qui ne demande pas ton accord.',
       },
       changes: {
         title: 'Mises à jour de cette politique',
         text: 'Si nous changeons quelque chose d’important, nous te prévenons dans l’appli avant que ça s’applique.',
+      },
+    },
+  },
+  legalNotice: {
+    seoTitle: 'Mentions légales · Meepleo',
+    seoDescription: 'Qui édite Meepleo et qui héberge ce site.',
+    title: 'Mentions légales',
+    lead: 'Les informations sur l’éditeur et l’hébergeur de ce site, prévues par la loi pour la confiance dans l’économie numérique (LCEN).',
+    sections: {
+      publisher: {
+        title: 'Éditeur',
+        text: 'Ce site et l’appli Meepleo sont édités par {publisher}, un particulier, à titre non professionnel. Comme le permet l’article 6 de la LCEN, ses coordonnées personnelles ont été communiquées à l’hébergeur.',
+        contact: 'Contact : {contactEmail}.',
+      },
+      director: {
+        title: 'Directeur de la publication',
+        text: '{publisher}.',
+      },
+      hosting: {
+        title: 'Hébergement',
+        text: 'Ce site est hébergé par {siteHost}, Gordon House, Barrow Street, Dublin 4, Irlande.',
+      },
+      data: {
+        title: 'Données personnelles',
+        text: 'Pour savoir quelles données nous utilisons et comment exercer tes droits, consulte la politique de confidentialité ou écris à {privacyEmail}.',
       },
     },
   },
@@ -498,7 +533,7 @@ export default {
     deletionWarning:
       'La suppression efface ton compte, ta ludothèque, tes parties et ta Tablée. Elle est définitive après 30 jours.',
     deletionTipLabel: 'Astuce :',
-    deletionTip: 'tu peux aussi la faire directement dans l’appli, Profil › Mes données.',
+    deletionTip: 'tu pourras aussi la faire directement depuis l’appli.',
     accountEmailLabel: 'E-mail du compte à supprimer',
     accountEmailPlaceholder: 'adresse de connexion',
     accountEmailHelp: 'On t’enverra un lien de confirmation à cette adresse.',
@@ -514,10 +549,10 @@ export default {
     submitDeletion: 'Demander la suppression',
     sentTitle: 'Message envoyé, merci !',
     sentText:
-      'On te répond par e-mail sous 3 jours ouvrés. Pour une suppression de compte, surveille ta boîte : le lien de confirmation arrive dans quelques minutes.',
+      'On te répond par e-mail sous une semaine. Pour une suppression de compte, surveille ta boîte : le lien de confirmation arrive dans quelques minutes.',
     info: {
       delay: {
-        title: 'Réponse sous 3 jours ouvrés',
+        title: 'Réponse sous une semaine',
         text: 'On lit tout, même les idées un peu folles.',
       },
       rules: {

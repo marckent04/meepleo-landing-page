@@ -8,15 +8,20 @@ interface Props {
 }
 
 const { name, seeAlso } = defineProps<Props>()
-const { t } = useI18n()
+const { t, locale } = useI18n()
 const localePath = useLocalePath()
 const { summary, sections } = useLegalDocument(() => name)
 
 const title = computed(() => t(`${name}.title`))
 const lead = computed(() => t(`${name}.lead`))
-const updated = computed(() => t('legal.updated', { date: LEGAL_INFO.updatedAt }))
+const updatedDate = computed(() =>
+  new Intl.DateTimeFormat(locale.value, { dateStyle: 'long', timeZone: 'UTC' }).format(
+    new Date(LEGAL_INFO.updatedAt),
+  ),
+)
+const updated = computed(() => t('legal.updated', { date: updatedDate.value }))
 const seeAlsoLink = computed(() => ({
-  to: localePath(`/${seeAlso}`),
+  to: localePath(LEGAL_PATHS[seeAlso]),
   label: t(`${seeAlso}.title`),
 }))
 </script>
@@ -56,7 +61,7 @@ const seeAlsoLink = computed(() => ({
           <span class="text-ink-muted text-sm">{{ updated }}</span>
         </div>
 
-        <div class="bg-mist rounded-[22px] p-5 lg:px-7 lg:py-6.5">
+        <div v-if="summary.length" class="bg-mist rounded-[22px] p-5 lg:px-7 lg:py-6.5">
           <h2 class="font-display text-navy m-0 mb-3 text-[19px] font-semibold">
             {{ t('legal.summaryTitle') }}
           </h2>
