@@ -3,17 +3,32 @@
     "public": ".output/public",
     "ignore": [
       "firebase.json",
-      "**/.*",
       "**/node_modules/**"
     ],
     "cleanUrls": true,
     "rewrites": [
+      {
+        "source": "/v1/**",
+        "run": {
+          "serviceId": "meepleo-api",
+          "region": "europe-west1"
+        }
+      },
       {
         "source": "**",
         "destination": "/200.html"
       }
     ],
     "headers": [
+      {
+        "source": "/.well-known/apple-app-site-association",
+        "headers": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      },
       {
         "source": "/_nuxt/**",
         "headers": [

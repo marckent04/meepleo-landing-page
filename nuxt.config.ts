@@ -17,6 +17,9 @@ export default defineNuxtConfig({
       storesEnabled: false,
       // NUXT_PUBLIC_PRICING_ENABLED=true shows the pricing section and its nav link.
       pricingEnabled: false,
+      // Empty: same origin, Firebase Hosting forwards `/v1/**` to the `meepleo-api` Cloud Run
+      // service (firebase.json). NUXT_PUBLIC_API_BASE_URL overrides it (e.g. http://localhost:3000 in dev).
+      apiBaseUrl: '',
     },
   },
   // Static site generation (landing page)

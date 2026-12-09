@@ -1,0 +1,10 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "app.meepleo.mobile",
+      "sha256_cert_fingerprints": ["78:D0:BA:CA:5C:6C:03:AD:02:D7:CC:52:AF:CF:ED:A6:9C:DB:D9:A8:3A:14:43:D5:EF:38:0A:14:64:B6:C2:C8"]
+    }
+  }
+]
