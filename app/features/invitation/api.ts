@@ -1,3 +1,4 @@
+import type { ApiClient } from '~/types/api'
 import {
   InvitationAnswerResultSchema,
   InvitationSchema,
@@ -6,8 +7,7 @@ import {
   type InvitationAnswerResult,
 } from './types'
 
-/** The `$api` client (or any `$fetch`-compatible function). */
-export type ApiClient = typeof $fetch
+export type { ApiClient }
 
 interface RequestOptions {
   /** Locale of the game names. */

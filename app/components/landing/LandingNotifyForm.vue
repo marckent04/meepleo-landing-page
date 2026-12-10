@@ -10,15 +10,20 @@ interface Props {
 const { tone = 'light' } = defineProps<Props>()
 const { t } = useI18n()
 const waitlist = useWaitlistStore()
-const { subscribed } = storeToRefs(waitlist)
+const { subscribed, submitting, error } = storeToRefs(waitlist)
 
 const id = useId()
 const email = ref('')
 
 const isDark = computed(() => tone === 'dark')
+const submitLabel = computed(() => (submitting.value ? t('notify.submitting') : t('notify.submit')))
+const errorMessage = computed(() =>
+  error.value ? (error.value.message ?? t('notify.error')) : null,
+)
 
-function onSubmit() {
-  waitlist.subscribe(email.value)
+async function onSubmit() {
+  if (submitting.value) return
+  await waitlist.subscribe(email.value)
 }
 </script>
 
@@ -50,6 +55,7 @@ function onSubmit() {
         v-model.trim="email"
         type="email"
         required
+        maxlength="254"
         autocomplete="email"
         :placeholder="t('notify.placeholder')"
         :aria-describedby="`${id}-help`"
@@ -57,11 +63,15 @@ function onSubmit() {
       />
       <button
         type="submit"
-        class="bg-accent text-navy hover:bg-accent-hover h-14 rounded-full px-6.5 text-base font-medium whitespace-nowrap transition-colors"
+        :disabled="submitting"
+        class="bg-accent text-navy hover:bg-accent-hover h-14 rounded-full px-6.5 text-base font-medium whitespace-nowrap transition-colors disabled:cursor-not-allowed disabled:opacity-60"
       >
-        {{ t('notify.submit') }}
+        {{ submitLabel }}
       </button>
     </div>
+    <p v-if="errorMessage" role="alert" class="bg-danger-soft text-danger m-0 rounded-2xl px-4 py-3 text-sm">
+      {{ errorMessage }}
+    </p>
     <span :id="`${id}-help`" class="text-[13px] leading-[1.45]" :class="isDark ? 'text-navy-soft' : 'text-ink-muted'">
       {{ t('notify.help') }}
     </span>

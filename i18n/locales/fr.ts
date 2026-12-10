@@ -32,6 +32,8 @@ export default {
     label: 'Sois prévenu dès la sortie de l’appli',
     placeholder: "ton{'@'}email.fr",
     submit: 'Me prévenir',
+    submitting: 'Envoi…',
+    error: 'Ton e-mail n’a pas pu être enregistré. Réessaie dans un instant.',
     help: 'Un seul e-mail, le jour de la sortie. Désinscription en un clic.',
     thanksTitle: 'C’est noté !',
     thanksText: 'On t’écrit dès que Meepleo est disponible.',
@@ -547,6 +549,8 @@ export default {
     privacyLink: 'Confidentialité',
     submit: 'Envoyer',
     submitDeletion: 'Demander la suppression',
+    submitting: 'Envoi…',
+    error: 'Ton message n’a pas pu être envoyé. Réessaie dans un instant.',
     sentTitle: 'Message envoyé, merci !',
     sentText:
       'On te répond par e-mail sous une semaine. Pour une suppression de compte, surveille ta boîte : le lien de confirmation arrive dans quelques minutes.',

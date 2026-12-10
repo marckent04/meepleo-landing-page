@@ -32,6 +32,8 @@ export default {
     label: 'Be the first to know when the app is out',
     placeholder: "you{'@'}email.com",
     submit: 'Notify me',
+    submitting: 'Sending…',
+    error: 'Your e-mail could not be saved. Please try again in a moment.',
     help: 'Just one e-mail, on release day. Unsubscribe in one click.',
     thanksTitle: 'Got it!',
     thanksText: 'We’ll e-mail you as soon as Meepleo is available.',
@@ -541,6 +543,8 @@ export default {
     privacyLink: 'Privacy',
     submit: 'Send',
     submitDeletion: 'Request deletion',
+    submitting: 'Sending…',
+    error: 'Your message could not be sent. Please try again in a moment.',
     sentTitle: 'Message sent, thank you!',
     sentText:
       'We’ll reply by e-mail within a week. For an account deletion, keep an eye on your inbox: the confirmation link arrives within a few minutes.',

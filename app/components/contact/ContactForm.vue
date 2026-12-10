@@ -7,7 +7,7 @@ const { t } = useI18n()
 const localePath = useLocalePath()
 const route = useRoute()
 const contact = useContactStore()
-const { sent } = storeToRefs(contact)
+const { sent, submitting, error } = storeToRefs(contact)
 
 const id = useId()
 const topic = ref<ContactTopic>('feedback')
@@ -28,8 +28,12 @@ const topics = computed(() =>
     selected: topic.value === key,
   })),
 )
-const submitLabel = computed(() =>
-  isDeletion.value ? t('contact.submitDeletion') : t('contact.submit'),
+const submitLabel = computed(() => {
+  if (submitting.value) return t('contact.submitting')
+  return isDeletion.value ? t('contact.submitDeletion') : t('contact.submit')
+})
+const errorMessage = computed(() =>
+  error.value ? (error.value.message ?? t('contact.error')) : null,
 )
 const submitClass = computed(() =>
   isDeletion.value ? 'bg-danger text-white' : 'bg-accent text-navy hover:bg-accent-hover',
@@ -37,14 +41,18 @@ const submitClass = computed(() =>
 const homePath = computed(() => localePath('/'))
 const privacyPath = computed(() => localePath('/privacy'))
 
-function onSubmit() {
-  contact.send({
+async function onSubmit() {
+  if (submitting.value) return
+  const request = {
     topic: topic.value,
     name: name.value,
     email: email.value,
     message: message.value,
     accountEmail: isDeletion.value ? accountEmail.value : undefined,
-  })
+  }
+  // The browser checks required fields; this guards a message made of spaces only.
+  if (!hasContactContent(request)) return
+  await contact.send(request)
 }
 
 // `?topic=deletion` preselects a subject (e.g. the account deletion link from the app).
@@ -133,6 +141,7 @@ onMounted(() => {
           :id="`${id}-name`"
           v-model.trim="name"
           type="text"
+          :maxlength="CONTACT_NAME_MAX_LENGTH"
           autocomplete="given-name"
           :class="INPUT_CLASS"
         />
@@ -156,16 +165,28 @@ onMounted(() => {
     <div class="flex flex-col gap-2">
       <label :for="`${id}-message`" class="text-navy text-[15px] font-semibold">
         {{ t('contact.messageLabel') }}
-        <span class="text-ink-muted font-normal">{{ t('contact.optional') }}</span>
+        <span v-if="isDeletion" class="text-ink-muted font-normal">{{
+          t('contact.optional')
+        }}</span>
       </label>
       <textarea
         :id="`${id}-message`"
         v-model.trim="message"
         rows="6"
+        :required="!isDeletion"
+        :maxlength="CONTACT_TEXT_MAX_LENGTH"
         :placeholder="t('contact.messagePlaceholder')"
         class="border-line-strong text-ink box-border w-full resize-y rounded-2xl border-[1.5px] bg-white px-4.5 py-3.5 text-base leading-normal"
       />
     </div>
+
+    <p
+      v-if="errorMessage"
+      role="alert"
+      class="bg-danger-soft text-danger m-0 rounded-2xl px-4 py-3 text-[15px]"
+    >
+      {{ errorMessage }}
+    </p>
 
     <div class="flex flex-col items-stretch gap-3.5 lg:flex-row lg:items-center lg:justify-between">
       <span class="text-ink-muted text-[13px] leading-[1.45]">
@@ -174,7 +195,8 @@ onMounted(() => {
       </span>
       <button
         type="submit"
-        class="h-14 rounded-full px-7.5 text-base font-medium whitespace-nowrap transition-colors"
+        :disabled="submitting"
+        class="h-14 rounded-full px-7.5 text-base font-medium whitespace-nowrap transition-colors disabled:cursor-not-allowed disabled:opacity-60"
         :class="submitClass"
       >
         {{ submitLabel }}
