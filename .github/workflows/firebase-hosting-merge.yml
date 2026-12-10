@@ -18,7 +18,7 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile && pnpm generate
         env:
-          NUXT_PUBLIC_API_BASE_URL: https://meepleo-api-240918358356.europe-west1.run.app
+          NUXT_PUBLIC_API_BASE_URL: https://api.meepleo.app
       - uses: FirebaseExtended/action-hosting-deploy@v0
         with:
           repoToken: ${{ secrets.GITHUB_TOKEN }}

@@ -18,6 +18,7 @@ export default {
     collection: 'Tablée',
     pricing: 'Tarifs',
     faq: 'Questions',
+    rules: 'Règles des jeux',
     download: 'Télécharger l’appli',
     notify: 'Être prévenu',
     openMenu: 'Ouvrir le menu',

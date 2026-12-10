@@ -7,10 +7,12 @@ const menu = useMenuStore()
 const { isOpen } = storeToRefs(menu)
 const { storesEnabled } = useStoresEnabled()
 const { pricingEnabled } = usePricingEnabled()
+const localePath = useLocalePath()
 
 const links = computed(() =>
   LANDING_NAV.filter((id) => id !== 'pricing' || pricingEnabled.value).map((id) => ({ id, label: t(`nav.${id}`) })),
 )
+const rulesPath = computed(() => localePath('/rules'))
 const menuLabel = computed(() => (isOpen.value ? t('nav.closeMenu') : t('nav.openMenu')))
 const ctaLabel = computed(() => (storesEnabled.value ? t('nav.download') : t('nav.notify')))
 </script>
@@ -24,6 +26,9 @@ const ctaLabel = computed(() => (storesEnabled.value ? t('nav.download') : t('na
         <a v-for="link in links" :key="link.id" :href="`#${link.id}`" class="text-ink hover:text-navy text-[15px] no-underline">
           {{ link.label }}
         </a>
+        <NuxtLink :to="rulesPath" class="text-ink hover:text-navy text-[15px] no-underline">
+          {{ t('nav.rules') }}
+        </NuxtLink>
       </nav>
 
       <UiBaseButtonLink href="#download" class="hidden h-12 text-[15px] lg:inline-flex">
@@ -57,6 +62,9 @@ const ctaLabel = computed(() => (storesEnabled.value ? t('nav.download') : t('na
       >
         {{ link.label }}
       </a>
+      <NuxtLink :to="rulesPath" class="text-ink flex h-12 items-center text-base no-underline" @click="menu.close">
+        {{ t('nav.rules') }}
+      </NuxtLink>
       <UiBaseButtonLink href="#download" class="mt-2 h-12 text-[15px]" @click="menu.close">
         {{ ctaLabel }}
       </UiBaseButtonLink>

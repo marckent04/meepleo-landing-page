@@ -18,6 +18,7 @@ export default {
     collection: 'Players',
     pricing: 'Pricing',
     faq: 'FAQ',
+    rules: 'Game rules',
     download: 'Get the app',
     notify: 'Get notified',
     openMenu: 'Open menu',
