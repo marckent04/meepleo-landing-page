@@ -1,10 +1,17 @@
 [
   {
-    "relation": ["delegate_permission/common.handle_all_urls"],
+    "relation": [
+      "delegate_permission/common.handle_all_urls",
+      "delegate_permission/common.get_login_creds"
+    ],
     "target": {
       "namespace": "android_app",
       "package_name": "app.meepleo.mobile",
-      "sha256_cert_fingerprints": ["78:D0:BA:CA:5C:6C:03:AD:02:D7:CC:52:AF:CF:ED:A6:9C:DB:D9:A8:3A:14:43:D5:EF:38:0A:14:64:B6:C2:C8"]
+      "sha256_cert_fingerprints": [
+        "35:F0:DB:3B:4D:55:6B:A4:89:E6:09:C1:D7:A4:EA:4A:C5:72:00:AD:DD:AA:B6:AC:9C:47:0A:A2:C0:EC:03:20",
+        "78:D0:BA:CA:5C:6C:03:AD:02:D7:CC:52:AF:CF:ED:A6:9C:DB:D9:A8:3A:14:43:D5:EF:38:0A:14:64:B6:C2:C8",
+        "44:E9:07:78:72:E7:09:CB:36:C9:1C:3A:3E:C2:A4:73:8F:F1:57:F5:2A:08:78:BF:57:ED:ED:4D:FD:46:38:27"
+      ]
     }
   }
 ]
