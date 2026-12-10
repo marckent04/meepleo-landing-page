@@ -1,27 +1,14 @@
 <script setup lang="ts">
-import { formatPlayerCounts } from '../sheet'
-
-export interface StepItem {
-  id: string
-  /** Number shown in the circle; several items may share one (a choice). */
-  number: number
-  title: string | null
-  text: string
-  playerCounts: number[] | null
-  optional?: boolean
-}
-
-export interface StepGroup {
-  number: number
-  items: StepItem[]
-}
+import { formatPlayerCounts, type ChapterStep } from '../sheet'
 
 interface Props {
-  groups: readonly StepGroup[]
+  steps: readonly ChapterStep[]
 }
 
-const { groups } = defineProps<Props>()
+const { steps } = defineProps<Props>()
 const { t } = useI18n()
+
+const OPTION_LETTERS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'
 
 const countsLabel = (counts: number[] | null) => {
   const formatted = formatPlayerCounts(counts)
@@ -30,31 +17,71 @@ const countsLabel = (counts: number[] | null) => {
 </script>
 
 <template>
-  <ol class="m-0 flex list-none flex-col gap-4.5 p-0">
-    <li v-for="group in groups" :key="group.number" class="flex gap-3.5">
+  <ol class="m-0 list-none p-0">
+    <li
+      v-for="(step, index) in steps"
+      :id="step.anchor"
+      :key="step.id"
+      class="relative flex scroll-mt-40 gap-3 lg:scroll-mt-24 lg:gap-4"
+      :class="{ 'pb-4.5 lg:pb-5.5': index < steps.length - 1 }"
+    >
+      <span
+        v-if="index < steps.length - 1"
+        aria-hidden="true"
+        class="bg-sand-line absolute top-9 -bottom-1 left-3.75 w-0.5 lg:top-10 lg:left-4.25"
+      />
       <span
         aria-hidden="true"
-        class="font-display text-navy flex size-7.5 shrink-0 items-center justify-center rounded-full text-[15px] font-semibold shadow-[inset_0_0_0_2px_var(--color-navy)]"
+        class="font-display bg-navy relative flex size-8 shrink-0 items-center justify-center rounded-full text-[15px] font-semibold text-white lg:size-9 lg:text-base"
       >
-        {{ group.number }}
+        {{ step.number }}
       </span>
-      <div class="flex min-w-0 flex-1 flex-col gap-2.5 pt-0.75">
-        <span v-if="group.items.length > 1" class="text-ink-muted text-[15px] font-semibold">
-          {{ t('rules.sheet.choice') }}
-        </span>
-        <div v-for="item in group.items" :key="item.id" class="flex flex-col gap-0.5">
-          <span v-if="item.title || item.optional || item.playerCounts" class="flex flex-wrap items-center gap-2">
-            <span v-if="item.title" class="text-[17px] font-bold lg:text-[17.5px]">{{ item.title }}</span>
-            <span v-if="item.optional && group.items.length === 1" class="bg-shade rounded-full px-2 py-0.5 text-[13px] font-medium">
-              {{ t('rules.sheet.optional') }}
-            </span>
-            <span v-if="countsLabel(item.playerCounts)" class="bg-mist text-navy rounded-full px-2 py-0.5 text-[13px] font-medium">
-              {{ countsLabel(item.playerCounts) }}
-            </span>
+      <div class="min-w-0 flex-1 pt-1 lg:pt-1.25">
+        <div
+          v-if="step.title || step.optional || countsLabel(step.playerCounts)"
+          class="flex flex-wrap items-center gap-2"
+        >
+          <h3 v-if="step.title" class="text-ink m-0 text-[17.5px] leading-[1.35] font-bold lg:text-[19px]">{{ step.title }}</h3>
+          <span v-if="step.optional" class="rules-badge bg-sand text-ink-soft">{{ t('rules.sheet.optional') }}</span>
+          <span v-if="countsLabel(step.playerCounts)" class="rules-badge bg-apricot text-rust">
+            {{ countsLabel(step.playerCounts) }}
           </span>
-          <span class="text-[16.5px] leading-[1.55] whitespace-pre-line text-[#343A40] lg:text-[17px]">{{ item.text }}</span>
         </div>
+        <p v-if="step.text" class="rules-text" :class="{ 'mt-0.75 lg:mt-1': step.title }">{{ step.text }}</p>
+        <template v-if="step.options.length">
+          <h3 class="text-ink m-0 text-[17.5px] leading-[1.35] font-bold lg:text-[19px]">{{ t('rules.sheet.choice') }}</h3>
+          <ul class="m-0 mt-3 grid list-none grid-cols-1 gap-2 p-0 lg:grid-cols-2">
+            <li v-for="(option, optionIndex) in step.options" :key="option.id" class="bg-linen flex gap-2.5 rounded-[14px] p-3">
+              <span
+                aria-hidden="true"
+                class="font-display bg-apricot text-navy flex size-7.5 shrink-0 items-center justify-center rounded-[9px] text-[15px] font-semibold"
+              >
+                {{ OPTION_LETTERS[optionIndex] }}
+              </span>
+              <span class="flex min-w-0 flex-col gap-0.5 leading-[1.35]">
+                <span class="flex flex-wrap items-center gap-1.5">
+                  <span v-if="option.title" class="text-navy text-base font-bold">{{ option.title }}</span>
+                  <span v-if="countsLabel(option.playerCounts)" class="rules-badge bg-apricot text-rust">
+                    {{ countsLabel(option.playerCounts) }}
+                  </span>
+                </span>
+                <span v-if="option.text" class="text-ink-soft text-[15px] whitespace-pre-line">{{ option.text }}</span>
+              </span>
+            </li>
+          </ul>
+        </template>
       </div>
     </li>
   </ol>
 </template>
+
+<style scoped>
+@reference '../../../assets/main.css';
+
+.rules-badge {
+  @apply inline-flex h-6 items-center rounded-full px-2.25 text-[13.5px] font-semibold whitespace-nowrap;
+}
+.rules-text {
+  @apply m-0 text-[16.5px] leading-[1.55] whitespace-pre-line text-[#2B3036] lg:text-[17.5px] lg:leading-[1.6];
+}
+</style>

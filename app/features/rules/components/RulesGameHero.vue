@@ -8,6 +8,8 @@ interface Props {
   imageUrl?: string | null
   /** Publisher / year line under the title, when known. */
   subtitle?: string | null
+  /** One or two sentences presenting the game. */
+  description?: string | null
   players?: { min: number | null; max: number | null } | null
   durationMinutes?: { min: number | null; max: number | null } | null
   minAge?: number | null
@@ -18,6 +20,7 @@ const {
   name,
   imageUrl = null,
   subtitle = null,
+  description = null,
   players = null,
   durationMinutes = null,
   minAge = null,
@@ -43,47 +46,52 @@ const chips = computed(() => {
 </script>
 
 <template>
-  <div class="flex flex-col gap-4 lg:gap-7">
-    <nav :aria-label="t('rules.game.breadcrumb')" class="text-ink-muted text-sm lg:text-[14.5px]">
-      <NuxtLink :to="rulesPath" class="text-navy no-underline hover:underline">{{ t('rules.nav.rules') }}</NuxtLink>
-      <span aria-hidden="true"> › </span>
-      <span>{{ name ?? t('rules.game.titleFallback') }}</span>
-    </nav>
-    <div class="flex flex-col gap-3.5 lg:flex-row lg:items-center lg:gap-8">
-      <div class="flex items-center gap-4 lg:gap-8">
-        <span
-          class="bg-cream size-18 shrink-0 overflow-hidden rounded-[18px] lg:size-35 lg:rounded-[28px]"
-          aria-hidden="true"
+  <section class="bg-mist px-4 pt-4.5 pb-5.5 lg:px-12 lg:pt-8 lg:pb-9">
+    <div class="mx-auto flex max-w-[1240px] flex-col gap-3.5 lg:gap-5">
+      <nav :aria-label="t('rules.game.breadcrumb')" class="text-ink-soft text-sm lg:text-[14.5px]">
+        <NuxtLink :to="rulesPath" class="text-navy font-semibold no-underline hover:underline">{{ t('rules.nav.rules') }}</NuxtLink>
+        <span aria-hidden="true"> › </span>
+        <span>{{ name ?? t('rules.game.titleFallback') }}</span>
+      </nav>
+      <div class="flex flex-col gap-3.5 lg:flex-row lg:items-center lg:gap-8">
+        <div
+          class="grid min-w-0 flex-1 grid-cols-[72px_1fr] items-center gap-x-3.5 gap-y-3.5 lg:grid-cols-[140px_1fr] lg:gap-x-8 lg:gap-y-3"
         >
-          <img v-if="imageUrl" :src="imageUrl" alt="" class="size-full object-cover" />
-        </span>
-        <div class="flex min-w-0 flex-col gap-1.5 lg:gap-3">
+          <span
+            class="bg-cream size-18 shrink-0 overflow-hidden rounded-[18px] lg:row-span-4 lg:size-35 lg:rounded-[28px]"
+            aria-hidden="true"
+          >
+            <img v-if="imageUrl" :src="imageUrl" alt="" class="size-full object-cover" />
+          </span>
           <h1
-            class="font-display text-navy m-0 text-[30px] leading-[1.1] font-semibold tracking-[-0.6px] lg:text-5xl lg:leading-[1.08] lg:tracking-[-1px]"
+            class="font-display text-navy m-0 text-[30px] leading-[1.1] font-semibold tracking-[-0.6px] lg:self-end lg:text-[52px] lg:leading-[1.05] lg:tracking-[-1.2px]"
           >
             {{ title }}
           </h1>
-          <span v-if="subtitle" class="text-[15px] text-[#4A5159] lg:text-[17px]">{{ subtitle }}</span>
-          <ul v-if="chips.length" class="m-0 hidden list-none flex-wrap gap-2 p-0 lg:flex">
+          <p
+            v-if="description"
+            class="col-span-2 m-0 text-[16.5px] leading-normal text-[#2B3036] lg:col-span-1 lg:col-start-2 lg:max-w-140 lg:text-[19px]"
+          >
+            {{ description }}
+          </p>
+          <span v-if="subtitle" class="text-ink-soft col-span-2 text-[15px] lg:col-span-1 lg:col-start-2 lg:text-base">
+            {{ subtitle }}
+          </span>
+          <ul
+            v-if="chips.length"
+            class="col-span-2 m-0 flex list-none flex-wrap gap-1.5 p-0 lg:col-span-1 lg:col-start-2 lg:gap-2 lg:self-start"
+          >
             <li
               v-for="chip in chips"
               :key="chip"
-              class="border-line flex h-8.5 items-center rounded-full border bg-white px-3.5 text-[15px] font-medium"
+              class="text-navy flex h-8 items-center rounded-full bg-white/70 px-3 text-sm font-semibold lg:h-8.5 lg:px-3.5 lg:text-[15px]"
             >
               {{ chip }}
             </li>
           </ul>
         </div>
+        <slot name="aside" />
       </div>
-      <ul v-if="chips.length" class="m-0 flex list-none flex-wrap gap-2 p-0 lg:hidden">
-        <li
-          v-for="chip in chips"
-          :key="chip"
-          class="border-line flex h-8 items-center rounded-full border bg-white px-3 text-sm font-medium"
-        >
-          {{ chip }}
-        </li>
-      </ul>
     </div>
-  </div>
+  </section>
 </template>

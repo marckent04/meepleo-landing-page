@@ -20,7 +20,7 @@ useHead({
 </script>
 
 <template>
-  <div class="bg-page text-ink min-h-screen overflow-x-hidden font-sans">
+  <div class="bg-page text-ink min-h-screen overflow-x-clip font-sans">
     <slot />
   </div>
 </template>

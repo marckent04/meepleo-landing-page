@@ -1,44 +1,34 @@
 <script setup lang="ts">
-import { byOrder, groupTurnSteps, presentSections, sectionAnchor } from '../sheet'
+import { readingSeconds, type Chapter } from '../sheet'
 import type { GameSheet } from '../types'
+import RulesChapter from './RulesChapter.vue'
 import RulesEntryCards from './RulesEntryCards.vue'
-import RulesStepList, { type StepGroup } from './RulesStepList.vue'
+import RulesStepList from './RulesStepList.vue'
 
 interface Props {
+  /** The sheet, already filtered for the chosen player count. */
   sheet: GameSheet
+  chapters: readonly Chapter[]
+  /** Player counts the rules are shown for, formatted ("2", "3–5"), or null when all the rules are shown. */
+  playersLabel?: string | null
+  /** Number of rules hidden by the player-count filter. */
+  hidden?: number
+  /** Player counts whose rules are hidden, formatted. */
+  hiddenLabel?: string | null
 }
 
-const { sheet } = defineProps<Props>()
+const { sheet, chapters, playersLabel = null, hidden = 0, hiddenLabel = null } = defineProps<Props>()
+const emit = defineEmits<{ 'show-all': [] }>()
 const { t } = useI18n()
 
-const sections = computed(() => presentSections(sheet))
-const has = (section: (typeof sections.value)[number]) => sections.value.includes(section)
-const heading = (section: (typeof sections.value)[number]) => t(`rules.sheet.sections.${section}`)
-
-const setupGroups = computed<StepGroup[]>(() =>
-  byOrder(sheet.setup).map((entry, index) => ({
-    number: index + 1,
-    items: [{ id: entry.id, number: index + 1, title: null, text: entry.text, playerCounts: entry.playerCounts }],
-  })),
-)
-const turnGroups = computed<StepGroup[]>(() =>
-  groupTurnSteps(sheet.turn.steps).map((group, index) => ({
-    number: index + 1,
-    items: group.steps.map((step) => ({ ...step, number: index + 1 })),
-  })),
-)
-// Special cases continue the numbering of the turn, as in the printed rulebooks.
-const specialGroups = computed<StepGroup[]>(() =>
-  sheet.specialRules.map((rule, index) => {
-    const number = turnGroups.value.length + index + 1
-    return { number, items: [{ ...rule, number }] }
-  }),
-)
-const scoringGroups = computed<StepGroup[]>(() =>
-  byOrder(sheet.endOfGame.scoring).map((entry, index) => ({
-    number: index + 1,
-    items: [{ ...entry, number: index + 1 }],
-  })),
+const briefLabel = computed(() =>
+  [
+    t('rules.sheet.brief'),
+    playersLabel ? t('rules.sheet.playerCounts', { counts: playersLabel }) : null,
+    t('rules.sheet.seconds', { n: readingSeconds(sheet.turn.summary) }),
+  ]
+    .filter(Boolean)
+    .join(' · '),
 )
 const endTexts = computed(() =>
   [...sheet.endOfGame.triggers.map((entry) => entry.text), sheet.endOfGame.timing].filter((text) => text.trim()),
@@ -46,61 +36,63 @@ const endTexts = computed(() =>
 const warningsLabel = computed(() =>
   sheet.warnings.length ? t('rules.sheet.warnings', { n: sheet.warnings.length }, sheet.warnings.length) : '',
 )
+
+function scopeOf(chapter: Chapter) {
+  if (!playersLabel) return null
+  return chapter.specific ? t('rules.sheet.playerCounts', { counts: playersLabel }) : t('rules.sheet.sameForAll')
+}
 </script>
 
 <template>
-  <article class="flex min-w-0 flex-1 flex-col gap-8 lg:gap-10">
-    <section v-if="sheet.turn.summary" :aria-label="t('rules.sheet.brief')" class="bg-peach rounded-[20px] px-5 py-4.5">
-      <span class="block text-[13.5px] font-bold tracking-[0.4px] text-[#8A4A1F] uppercase">{{ t('rules.sheet.brief') }}</span>
-      <p class="m-0 mt-1.5 text-[17.5px] leading-[1.45] lg:text-[19px]">{{ sheet.turn.summary }}</p>
+  <article class="flex min-w-0 flex-1 flex-col gap-4.5 lg:gap-6">
+    <section
+      v-if="sheet.turn.summary"
+      :aria-label="t('rules.sheet.brief')"
+      class="border-accent rounded-[20px] border-l-5 bg-white px-4.5 py-4 shadow-[0_1px_2px_rgba(29,53,87,0.05),0_6px_20px_rgba(29,53,87,0.06)] lg:rounded-[22px] lg:border-l-6 lg:px-6 lg:py-5"
+    >
+      <span class="text-rust block text-[13.5px] font-bold tracking-[0.4px] uppercase lg:text-sm">{{ briefLabel }}</span>
+      <p class="m-0 mt-1 text-lg leading-normal lg:mt-1.5 lg:text-xl">{{ sheet.turn.summary }}</p>
     </section>
 
     <slot name="after-brief" />
 
-    <section v-if="has('goal')" :aria-labelledby="sectionAnchor('goal')" class="rules-section">
-      <h2 :id="sectionAnchor('goal')" class="rules-heading">{{ heading('goal') }}</h2>
-      <p class="rules-text">{{ sheet.goal }}</p>
-    </section>
-
-    <section v-if="has('setup')" :aria-labelledby="sectionAnchor('setup')" class="rules-section">
-      <h2 :id="sectionAnchor('setup')" class="rules-heading">{{ heading('setup') }}</h2>
-      <RulesStepList :groups="setupGroups" />
-    </section>
-
-    <section v-if="has('turn')" :aria-labelledby="sectionAnchor('turn')" class="rules-section">
-      <h2 :id="sectionAnchor('turn')" class="rules-heading">{{ heading('turn') }}</h2>
-      <RulesStepList :groups="turnGroups" />
-    </section>
-
-    <section v-if="has('special')" :aria-labelledby="sectionAnchor('special')" class="rules-section">
-      <h2 :id="sectionAnchor('special')" class="rules-heading">{{ heading('special') }}</h2>
-      <RulesStepList :groups="specialGroups" />
-    </section>
-
-    <section v-if="has('end')" :aria-labelledby="sectionAnchor('end')" class="rules-section">
-      <h2 :id="sectionAnchor('end')" class="rules-heading">{{ heading('end') }}</h2>
-      <p v-for="text in endTexts" :key="text" class="rules-text">{{ text }}</p>
-      <template v-if="scoringGroups.length">
-        <h3 class="rules-subheading">{{ t('rules.sheet.scoring') }}</h3>
-        <RulesStepList :groups="scoringGroups" />
+    <RulesChapter
+      v-for="(chapter, index) in chapters"
+      :key="chapter.section"
+      :chapter="chapter"
+      :number="index + 1"
+      :scope="scopeOf(chapter)"
+      :scope-specific="chapter.specific"
+    >
+      <p v-if="chapter.section === 'goal'" class="rules-text">{{ sheet.goal }}</p>
+      <template v-else-if="chapter.section === 'end'">
+        <p v-for="text in endTexts" :key="text" class="rules-text">{{ text }}</p>
+        <template v-if="chapter.steps.length">
+          <h3 class="rules-subheading">{{ t('rules.sheet.scoring') }}</h3>
+          <RulesStepList :steps="chapter.steps" />
+        </template>
+        <template v-if="sheet.endOfGame.winner.length">
+          <h3 class="rules-subheading">{{ t('rules.sheet.winner') }}</h3>
+          <p v-for="entry in sheet.endOfGame.winner" :key="entry.id" class="rules-text">{{ entry.text }}</p>
+        </template>
       </template>
-      <template v-if="sheet.endOfGame.winner.length">
-        <h3 class="rules-subheading">{{ t('rules.sheet.winner') }}</h3>
-        <p v-for="entry in sheet.endOfGame.winner" :key="entry.id" class="rules-text">{{ entry.text }}</p>
-      </template>
-    </section>
+      <RulesEntryCards v-else-if="chapter.section === 'components'" :entries="sheet.components" />
+      <RulesEntryCards v-else-if="chapter.section === 'variants'" :entries="sheet.variants" />
+      <RulesStepList v-else :steps="chapter.steps" />
+    </RulesChapter>
 
-    <section v-if="has('components')" :aria-labelledby="sectionAnchor('components')" class="rules-section">
-      <h2 :id="sectionAnchor('components')" class="rules-heading">{{ heading('components') }}</h2>
-      <RulesEntryCards :entries="sheet.components" />
-    </section>
+    <button
+      v-if="hidden > 0 && hiddenLabel"
+      type="button"
+      class="border-line-strong text-ink-soft flex items-center gap-3 rounded-[20px] border-[1.5px] border-dashed px-4 py-3.5 text-left lg:px-5 lg:py-4"
+      @click="emit('show-all')"
+    >
+      <UiBaseIcon name="eyeOff" :size="18" />
+      <span class="flex-1 text-[15px] lg:text-base">{{ t('rules.players.hidden', { counts: hiddenLabel }) }}</span>
+      <span class="text-navy text-base font-bold">{{ t('rules.players.show') }}</span>
+    </button>
 
-    <section v-if="has('variants')" :aria-labelledby="sectionAnchor('variants')" class="rules-section">
-      <h2 :id="sectionAnchor('variants')" class="rules-heading">{{ heading('variants') }}</h2>
-      <RulesEntryCards :entries="sheet.variants" />
-    </section>
-
-    <div class="text-ink-muted flex flex-col gap-2 text-sm leading-normal lg:text-[14.5px]">
+    <div class="text-ink-soft flex flex-col gap-2 px-0 text-sm leading-normal lg:px-2 lg:text-[14.5px]">
       <p class="m-0">
         {{ t('rules.sheet.credit') }} {{ warningsLabel }}
         <a v-if="sheet.game.ruleBookUrl" :href="sheet.game.ruleBookUrl" target="_blank" rel="noopener" class="font-semibold">
@@ -122,16 +114,10 @@ const warningsLabel = computed(() =>
 <style scoped>
 @reference '../../../assets/main.css';
 
-.rules-section {
-  @apply flex scroll-mt-6 flex-col gap-4;
-}
-.rules-heading {
-  @apply font-display text-navy m-0 text-[23px] leading-[1.25] font-semibold tracking-[-0.3px] lg:text-[26px];
-}
 .rules-subheading {
-  @apply text-navy m-0 mt-2 text-lg font-semibold;
+  @apply text-navy m-0 text-lg font-semibold;
 }
 .rules-text {
-  @apply m-0 text-[16.5px] leading-[1.55] whitespace-pre-line text-[#343A40] lg:text-[17px];
+  @apply m-0 text-[16.5px] leading-[1.55] whitespace-pre-line text-[#2B3036] lg:text-[17.5px] lg:leading-[1.6];
 }
 </style>

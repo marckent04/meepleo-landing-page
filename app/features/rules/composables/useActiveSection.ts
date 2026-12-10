@@ -37,10 +37,11 @@ export function useActiveSection(ids: MaybeRefOrGetter<readonly string[]>) {
   watch(
     () => [...toValue(ids)],
     (list) => {
+      if (!import.meta.client) return
       // Wait for the sections to be rendered.
       requestAnimationFrame(() => observe(list))
     },
-    { flush: 'post' },
+    { flush: 'post', immediate: true },
   )
 
   onBeforeUnmount(disconnect)
