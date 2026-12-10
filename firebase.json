@@ -8,13 +8,6 @@
     "cleanUrls": true,
     "rewrites": [
       {
-        "source": "/v1/**",
-        "run": {
-          "serviceId": "meepleo-api",
-          "region": "europe-west1"
-        }
-      },
-      {
         "source": "**",
         "destination": "/200.html"
       }
