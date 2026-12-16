@@ -12,6 +12,7 @@ describe('LandingFooter', () => {
       expect.stringMatching(/^\/(fr|en)\/privacy$/),
       expect.stringMatching(/^\/(fr|en)\/terms$/),
       expect.stringMatching(/^\/(fr|en)\/contact$/),
+      expect.stringMatching(/^\/(fr|en)\/delete-account$/),
     ])
   })
 })

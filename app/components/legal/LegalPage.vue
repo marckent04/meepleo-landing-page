@@ -91,6 +91,8 @@ const seeAlsoLink = computed(() => ({
           <LegalPageBlock v-for="block in section.blocks" :key="block.key" :block="block" />
         </section>
 
+        <slot />
+
         <NuxtLink
           :to="seeAlsoLink.to"
           class="border-line text-navy flex items-center justify-between gap-3 rounded-[18px] border bg-white px-5 py-4.5 no-underline hover:border-navy"
