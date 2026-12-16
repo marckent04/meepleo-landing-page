@@ -4,8 +4,8 @@ const { t } = useI18n()
 const cards = computed(() => [
   { key: 'delay', title: t('contact.info.delay.title'), text: t('contact.info.delay.text') },
   { key: 'rules', title: t('contact.info.rules.title'), text: t('contact.info.rules.text') },
-  { key: 'email', title: t('contact.info.email.title'), text: LEGAL_INFO.contactEmail },
 ])
+const email = LEGAL_INFO.contactEmail
 </script>
 
 <template>
@@ -13,10 +13,18 @@ const cards = computed(() => [
     <div
       v-for="card in cards"
       :key="card.key"
-      class="border-line flex flex-col gap-1 rounded-[20px] border bg-white px-5 py-4.5"
+      class="border-lp-line flex flex-col gap-1 rounded-[20px] border bg-white px-5 py-4.5"
     >
-      <span class="text-navy text-base font-semibold">{{ card.title }}</span>
-      <span class="text-ink-muted text-[14.5px] leading-normal">{{ card.text }}</span>
+      <span class="text-lp-primary text-base font-semibold">{{ card.title }}</span>
+      <span class="text-lp-ink-2 text-[14.5px] leading-normal">{{ card.text }}</span>
+    </div>
+    <div class="border-lp-line flex flex-col gap-1 rounded-[20px] border bg-white px-5 py-4.5">
+      <span class="text-lp-primary text-base font-semibold">{{
+        t('contact.info.email.title')
+      }}</span>
+      <a :href="`mailto:${email}`" class="text-lp-primary text-[14.5px] leading-normal">{{
+        email
+      }}</a>
     </div>
   </div>
 </template>

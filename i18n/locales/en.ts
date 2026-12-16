@@ -531,7 +531,8 @@ export default {
     deletionWarning:
       'Deletion erases your account, your library, your games and your players. It becomes permanent after 30 days.',
     deletionTipLabel: 'Tip:',
-    deletionTip: 'you will also be able to do it directly in the app.',
+    deletionTip: 'you can also do it right away in the app (Profile › Privacy) or online:',
+    deletionOnline: 'delete my account now',
     accountEmailLabel: 'E-mail of the account to delete',
     accountEmailPlaceholder: 'sign-in address',
     accountEmailHelp: 'We’ll send a confirmation link to this address.',

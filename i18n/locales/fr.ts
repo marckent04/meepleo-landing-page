@@ -537,7 +537,8 @@ export default {
     deletionWarning:
       'La suppression efface ton compte, ta ludothèque, tes parties et ta Tablée. Elle est définitive après 30 jours.',
     deletionTipLabel: 'Astuce :',
-    deletionTip: 'tu pourras aussi la faire directement depuis l’appli.',
+    deletionTip: 'tu peux aussi la faire tout de suite dans l’appli (Profil › Confidentialité) ou en ligne :',
+    deletionOnline: 'supprimer mon compte maintenant',
     accountEmailLabel: 'E-mail du compte à supprimer',
     accountEmailPlaceholder: 'adresse de connexion',
     accountEmailHelp: 'On t’enverra un lien de confirmation à cette adresse.',
