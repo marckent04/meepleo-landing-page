@@ -73,11 +73,11 @@ const position = computed(() => {
       >
         <template v-if="options.length" #aside>
           <div
-            class="flex flex-col gap-2 lg:w-90 lg:shrink-0 lg:gap-3 lg:rounded-[22px] lg:bg-white lg:p-4.5 lg:shadow-[0_1px_2px_rgba(29,53,87,0.05),0_6px_20px_rgba(29,53,87,0.06)]"
+            class="flex flex-col gap-2 lg:w-90 lg:shrink-0 lg:gap-3 lg:rounded-[22px] lg:bg-white lg:p-4.5 lg:shadow-[0_1px_2px_rgba(27,36,51,0.05),0_6px_20px_rgba(27,36,51,0.06)]"
           >
-            <span class="font-display text-navy text-base font-semibold lg:text-lg">{{ t('rules.players.title') }}</span>
+            <span class="font-display text-lp-primary text-base font-semibold lg:text-lg">{{ t('rules.players.title') }}</span>
             <RulesPlayersPicker v-model:players="players" :options="options" />
-            <span class="text-ink-soft text-sm leading-[1.45] lg:text-[14.5px]">
+            <span class="text-lp-ink-2 text-sm leading-[1.45] lg:text-[14.5px]">
               {{ players === null ? t('rules.players.hintAll') : t('rules.players.hintSelected') }}
             </span>
           </div>
@@ -137,14 +137,14 @@ const position = computed(() => {
             <template #after-brief>
               <button
                 type="button"
-                class="border-line-strong text-ink-muted flex h-15 items-center gap-2.5 rounded-[18px] border bg-white pr-1.5 pl-2 text-left text-base lg:hidden"
+                class="border-lp-line text-lp-ink-2 flex h-15 items-center gap-2.5 rounded-[18px] border bg-white pr-1.5 pl-2 text-left text-base lg:hidden"
                 @click="emit('ask')"
               >
-                <span class="flex size-11 shrink-0 items-end justify-center overflow-hidden rounded-[14px] bg-[#FFF1DC]" aria-hidden="true">
+                <span class="flex size-11 shrink-0 items-end justify-center overflow-hidden rounded-[14px] bg-lp-meepy" aria-hidden="true">
                   <LandingMascot variant="avatar" class="size-10" tone="mist" />
                 </span>
                 <span class="flex-1">{{ t('rules.ask.openMobile') }}</span>
-                <span class="bg-navy flex size-11 items-center justify-center rounded-[14px] text-white">
+                <span class="bg-lp-primary flex size-11 items-center justify-center rounded-[14px] text-white">
                   <UiBaseIcon name="chevronRight" :size="20" :stroke-width="2.2" />
                 </span>
               </button>
