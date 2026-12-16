@@ -17,7 +17,7 @@ const message = ref('')
 const accountEmail = ref('')
 
 const INPUT_CLASS =
-  'border-line-strong text-ink h-13.5 w-full rounded-2xl border-[1.5px] bg-white px-4.5 text-base box-border'
+  'border-lp-line text-lp-ink h-13.5 w-full rounded-2xl border-[1.5px] bg-white px-4.5 text-base box-border'
 
 const isDeletion = computed(() => topic.value === 'deletion')
 const topics = computed(() =>
@@ -36,10 +36,11 @@ const errorMessage = computed(() =>
   error.value ? (error.value.message ?? t('contact.error')) : null,
 )
 const submitClass = computed(() =>
-  isDeletion.value ? 'bg-danger text-white' : 'bg-accent text-navy hover:bg-accent-hover',
+  isDeletion.value ? 'bg-danger text-white' : 'bg-lp-primary text-white hover:bg-[#3A5E8C]',
 )
 const homePath = computed(() => localePath('/'))
 const privacyPath = computed(() => localePath('/privacy'))
+const deleteAccountPath = computed(() => localePath('/delete-account'))
 
 async function onSubmit() {
   if (submitting.value) return
@@ -63,56 +64,65 @@ onMounted(() => {
 </script>
 
 <template>
-  <div v-if="sent" role="status" class="bg-mint flex flex-col items-start gap-3 rounded-[28px] p-8">
-    <UiBaseIcon name="check" :size="40" :stroke-width="2.6" class="text-teal" />
-    <span class="font-display text-teal-ink text-[26px] font-semibold">{{
+  <div
+    v-if="sent"
+    role="status"
+    class="bg-lp-success-tint flex flex-col items-start gap-3 rounded-[28px] p-8"
+  >
+    <UiBaseIcon name="check" :size="40" :stroke-width="2.6" class="text-lp-success" />
+    <span class="font-display text-lp-success text-[26px] font-semibold">{{
       t('contact.sentTitle')
     }}</span>
-    <span class="text-ink text-base leading-normal">{{ t('contact.sentText') }}</span>
-    <NuxtLink :to="homePath" class="text-navy font-medium">{{ t('legal.backToSite') }}</NuxtLink>
+    <span class="text-lp-ink text-base leading-normal">{{ t('contact.sentText') }}</span>
+    <NuxtLink :to="homePath" class="text-lp-primary font-medium">{{
+      t('legal.backToSite')
+    }}</NuxtLink>
   </div>
 
   <form
     v-else
     :aria-label="t('contact.formLabel')"
-    class="border-line flex flex-col gap-5.5 rounded-[28px] border bg-white px-4.5 py-5.5 lg:p-8"
+    class="border-lp-line flex flex-col gap-5.5 rounded-[28px] border bg-white px-4.5 py-5.5 lg:p-8"
     @submit.prevent="onSubmit"
   >
     <fieldset class="m-0 flex flex-col gap-3 border-0 p-0">
-      <legend class="text-navy mb-3 p-0 text-[15px] font-semibold">
+      <legend class="text-lp-primary mb-3 p-0 text-[15px] font-semibold">
         {{ t('contact.topicLegend') }}
       </legend>
       <div class="grid grid-cols-2 gap-2.5">
         <label v-for="item in topics" :key="item.key" class="relative block cursor-pointer">
           <input v-model="topic" type="radio" name="topic" :value="item.key" class="peer sr-only" />
           <span
-            class="peer-focus-visible:outline-accent box-border flex min-h-16 flex-col justify-center gap-0.5 rounded-[18px] px-4 py-3 peer-focus-visible:outline-3 peer-focus-visible:outline-offset-2"
+            class="peer-focus-visible:outline-lp-accent box-border flex min-h-16 flex-col justify-center gap-0.5 rounded-[18px] px-4 py-3 peer-focus-visible:outline-3 peer-focus-visible:outline-offset-2"
             :class="
               item.selected
-                ? 'border-navy bg-mist border-2'
-                : 'border-line-strong border-[1.5px] bg-white'
+                ? 'border-lp-primary bg-sand-line border-2'
+                : 'border-lp-line border-[1.5px] bg-white'
             "
           >
             <strong
               class="text-[15.5px] font-semibold"
-              :class="item.selected ? 'text-navy' : 'text-ink'"
+              :class="item.selected ? 'text-lp-primary' : 'text-lp-ink'"
               >{{ item.title }}</strong
             >
-            <small class="text-ink-muted text-[13px]">{{ item.hint }}</small>
+            <small class="text-lp-ink-2 text-[13px]">{{ item.hint }}</small>
           </span>
         </label>
       </div>
     </fieldset>
 
     <div v-if="isDeletion" class="bg-danger-soft flex flex-col gap-3.5 rounded-[20px] p-4.5">
-      <div class="text-ink flex gap-2.5 text-[14.5px] leading-[21px]">
+      <div class="text-lp-ink flex gap-2.5 text-[14.5px] leading-[21px]">
         <UiBaseIcon name="warning" :size="20" class="text-danger mt-px" />
         <span>
           {{ t('contact.deletionWarning') }} <strong>{{ t('contact.deletionTipLabel') }}</strong>
           {{ t('contact.deletionTip') }}
+          <NuxtLink :to="deleteAccountPath" class="text-lp-primary font-semibold">{{
+            t('contact.deletionOnline')
+          }}</NuxtLink>
         </span>
       </div>
-      <label :for="`${id}-account`" class="text-navy text-[15px] font-semibold">{{
+      <label :for="`${id}-account`" class="text-lp-primary text-[15px] font-semibold">{{
         t('contact.accountEmailLabel')
       }}</label>
       <input
@@ -126,16 +136,16 @@ onMounted(() => {
         :class="INPUT_CLASS"
         class="border-danger-line!"
       />
-      <span :id="`${id}-account-help`" class="text-ink-muted text-[13px]">{{
+      <span :id="`${id}-account-help`" class="text-lp-ink-2 text-[13px]">{{
         t('contact.accountEmailHelp')
       }}</span>
     </div>
 
     <div class="flex flex-col gap-4 lg:flex-row">
       <div class="flex flex-1 flex-col gap-2">
-        <label :for="`${id}-name`" class="text-navy text-[15px] font-semibold">
+        <label :for="`${id}-name`" class="text-lp-primary text-[15px] font-semibold">
           {{ t('contact.nameLabel') }}
-          <span class="text-ink-muted font-normal">{{ t('contact.optional') }}</span>
+          <span class="text-lp-ink-2 font-normal">{{ t('contact.optional') }}</span>
         </label>
         <input
           :id="`${id}-name`"
@@ -147,7 +157,7 @@ onMounted(() => {
         />
       </div>
       <div class="flex flex-1 flex-col gap-2">
-        <label :for="`${id}-email`" class="text-navy text-[15px] font-semibold">{{
+        <label :for="`${id}-email`" class="text-lp-primary text-[15px] font-semibold">{{
           t('contact.emailLabel')
         }}</label>
         <input
@@ -163,11 +173,9 @@ onMounted(() => {
     </div>
 
     <div class="flex flex-col gap-2">
-      <label :for="`${id}-message`" class="text-navy text-[15px] font-semibold">
+      <label :for="`${id}-message`" class="text-lp-primary text-[15px] font-semibold">
         {{ t('contact.messageLabel') }}
-        <span v-if="isDeletion" class="text-ink-muted font-normal">{{
-          t('contact.optional')
-        }}</span>
+        <span v-if="isDeletion" class="text-lp-ink-2 font-normal">{{ t('contact.optional') }}</span>
       </label>
       <textarea
         :id="`${id}-message`"
@@ -176,7 +184,7 @@ onMounted(() => {
         :required="!isDeletion"
         :maxlength="CONTACT_TEXT_MAX_LENGTH"
         :placeholder="t('contact.messagePlaceholder')"
-        class="border-line-strong text-ink box-border w-full resize-y rounded-2xl border-[1.5px] bg-white px-4.5 py-3.5 text-base leading-normal"
+        class="border-lp-line text-lp-ink box-border w-full resize-y rounded-2xl border-[1.5px] bg-white px-4.5 py-3.5 text-base leading-normal"
       />
     </div>
 
@@ -189,9 +197,11 @@ onMounted(() => {
     </p>
 
     <div class="flex flex-col items-stretch gap-3.5 lg:flex-row lg:items-center lg:justify-between">
-      <span class="text-ink-muted text-[13px] leading-[1.45]">
+      <span class="text-lp-ink-2 text-[13px] leading-[1.45]">
         {{ t('contact.privacyNote') }}
-        <NuxtLink :to="privacyPath" class="text-navy">{{ t('contact.privacyLink') }}</NuxtLink>
+        <NuxtLink :to="privacyPath" class="text-lp-primary">{{
+          t('contact.privacyLink')
+        }}</NuxtLink>
       </span>
       <button
         type="submit"

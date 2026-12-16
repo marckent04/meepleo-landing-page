@@ -20,11 +20,11 @@ useSeoMeta({
         <div class="flex min-w-0 flex-1 flex-col gap-6 lg:gap-8">
           <div class="flex flex-col gap-3">
             <h1
-              class="font-display text-navy m-0 text-4xl leading-[1.08] font-semibold tracking-[-0.8px] lg:text-[52px] lg:tracking-[-1.4px]"
+              class="font-display text-lp-primary m-0 text-4xl leading-[1.08] font-semibold tracking-[-0.8px] lg:text-[52px] lg:tracking-[-1.4px]"
             >
               {{ t('contact.title') }}
             </h1>
-            <p class="text-ink-muted m-0 text-[16.5px] leading-normal lg:text-[19px]">
+            <p class="text-lp-ink-2 m-0 text-[16.5px] leading-normal lg:text-[19px]">
               {{ t('contact.lead') }}
             </p>
           </div>
