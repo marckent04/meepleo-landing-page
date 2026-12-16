@@ -61,7 +61,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div class="bg-linen">
+  <div class="bg-lp-bg">
     <RulesHeader />
     <RulesReader
       v-if="view === 'ready' && sheet"
@@ -86,13 +86,13 @@ onBeforeUnmount(() => {
     </template>
     <main v-else class="px-5 pt-5 pb-12 lg:px-12 lg:pt-10 lg:pb-20">
       <div class="mx-auto flex max-w-[1100px] flex-col gap-6">
-        <p v-if="view === 'loading'" role="status" class="text-ink-muted m-0 text-base">{{ t('rules.game.loading') }}</p>
+        <p v-if="view === 'loading'" role="status" class="text-lp-ink-2 m-0 text-base">{{ t('rules.game.loading') }}</p>
         <InvitationMessage
           v-else-if="view === 'notFound'"
           :title="t('rules.game.notFound.title')"
           :text="t('rules.game.notFound.text')"
         >
-          <NuxtLink :to="rulesPath" class="text-navy font-semibold">{{ t('rules.game.notFound.back') }}</NuxtLink>
+          <NuxtLink :to="rulesPath" class="text-lp-primary font-semibold">{{ t('rules.game.notFound.back') }}</NuxtLink>
         </InvitationMessage>
         <InvitationMessage
           v-else-if="view === 'error'"
@@ -100,7 +100,7 @@ onBeforeUnmount(() => {
           :title="t('rules.game.loadError.title')"
           :text="t('rules.game.loadError.text')"
         >
-          <button type="button" class="bg-navy h-12 rounded-2xl px-6 text-base font-semibold text-white" @click="refresh()">
+          <button type="button" class="bg-lp-primary h-12 rounded-2xl px-6 text-base font-semibold text-white" @click="refresh()">
             {{ t('rules.game.loadError.retry') }}
           </button>
         </InvitationMessage>

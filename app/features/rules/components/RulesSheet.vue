@@ -48,7 +48,7 @@ function scopeOf(chapter: Chapter) {
     <section
       v-if="sheet.turn.summary"
       :aria-label="t('rules.sheet.brief')"
-      class="border-accent rounded-[20px] border-l-5 bg-white px-4.5 py-4 shadow-[0_1px_2px_rgba(29,53,87,0.05),0_6px_20px_rgba(29,53,87,0.06)] lg:rounded-[22px] lg:border-l-6 lg:px-6 lg:py-5"
+      class="border-lp-accent rounded-[20px] border-l-5 bg-white px-4.5 py-4 shadow-[0_1px_2px_rgba(27,36,51,0.05),0_6px_20px_rgba(27,36,51,0.06)] lg:rounded-[22px] lg:border-l-6 lg:px-6 lg:py-5"
     >
       <span class="text-rust block text-[13.5px] font-bold tracking-[0.4px] uppercase lg:text-sm">{{ briefLabel }}</span>
       <p class="m-0 mt-1 text-lg leading-normal lg:mt-1.5 lg:text-xl">{{ sheet.turn.summary }}</p>
@@ -84,15 +84,15 @@ function scopeOf(chapter: Chapter) {
     <button
       v-if="hidden > 0 && hiddenLabel"
       type="button"
-      class="border-line-strong text-ink-soft flex items-center gap-3 rounded-[20px] border-[1.5px] border-dashed px-4 py-3.5 text-left lg:px-5 lg:py-4"
+      class="border-lp-line text-lp-ink-2 flex items-center gap-3 rounded-[20px] border-[1.5px] border-dashed px-4 py-3.5 text-left lg:px-5 lg:py-4"
       @click="emit('show-all')"
     >
       <UiBaseIcon name="eyeOff" :size="18" />
       <span class="flex-1 text-[15px] lg:text-base">{{ t('rules.players.hidden', { counts: hiddenLabel }) }}</span>
-      <span class="text-navy text-base font-bold">{{ t('rules.players.show') }}</span>
+      <span class="text-lp-primary text-base font-bold">{{ t('rules.players.show') }}</span>
     </button>
 
-    <div class="text-ink-soft flex flex-col gap-2 px-0 text-sm leading-normal lg:px-2 lg:text-[14.5px]">
+    <div class="text-lp-ink-2 flex flex-col gap-2 px-0 text-sm leading-normal lg:px-2 lg:text-[14.5px]">
       <p class="m-0">
         {{ t('rules.sheet.credit') }} {{ warningsLabel }}
         <a v-if="sheet.game.ruleBookUrl" :href="sheet.game.ruleBookUrl" target="_blank" rel="noopener" class="font-semibold">
@@ -100,7 +100,7 @@ function scopeOf(chapter: Chapter) {
         </a>
       </p>
       <details v-if="sheet.sources.length">
-        <summary class="text-navy cursor-pointer font-semibold">{{ t('rules.sheet.sources') }}</summary>
+        <summary class="text-lp-primary cursor-pointer font-semibold">{{ t('rules.sheet.sources') }}</summary>
         <ul class="m-0 mt-2 flex list-disc flex-col gap-1 pl-5">
           <li v-for="source in sheet.sources" :key="source.url">
             <a :href="source.url" target="_blank" rel="noopener nofollow">{{ source.title }}</a>
@@ -115,9 +115,9 @@ function scopeOf(chapter: Chapter) {
 @reference '../../../assets/main.css';
 
 .rules-subheading {
-  @apply text-navy m-0 text-lg font-semibold;
+  @apply text-lp-primary m-0 text-lg font-semibold;
 }
 .rules-text {
-  @apply m-0 text-[16.5px] leading-[1.55] whitespace-pre-line text-[#2B3036] lg:text-[17.5px] lg:leading-[1.6];
+  @apply m-0 text-[16.5px] leading-[1.55] whitespace-pre-line text-lp-ink lg:text-[17.5px] lg:leading-[1.6];
 }
 </style>

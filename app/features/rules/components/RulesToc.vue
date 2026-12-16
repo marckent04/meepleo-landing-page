@@ -49,35 +49,35 @@ const hasSpecific = computed(() => items.value.some((item) => item.steps.some((s
 <template>
   <nav
     :aria-label="t('rules.sheet.toc')"
-    class="flex flex-col gap-3 rounded-[22px] bg-white p-4 shadow-[0_1px_2px_rgba(29,53,87,0.05),0_6px_20px_rgba(29,53,87,0.06)]"
+    class="flex flex-col gap-3 rounded-[22px] bg-white p-4 shadow-[0_1px_2px_rgba(27,36,51,0.05),0_6px_20px_rgba(27,36,51,0.06)]"
   >
     <div class="flex items-center justify-between">
-      <span class="text-ink-soft text-[13.5px] font-bold tracking-[0.5px] uppercase">{{ t('rules.sheet.toc') }}</span>
-      <span class="text-ink-soft text-[13.5px]">{{ t('rules.sheet.readPercent', { n: progress }) }}</span>
+      <span class="text-lp-ink-2 text-[13.5px] font-bold tracking-[0.5px] uppercase">{{ t('rules.sheet.toc') }}</span>
+      <span class="text-lp-ink-2 text-[13.5px]">{{ t('rules.sheet.readPercent', { n: progress }) }}</span>
     </div>
-    <span aria-hidden="true" class="bg-sand h-1 overflow-hidden rounded-xs">
-      <span class="bg-accent block h-1 transition-[width]" :style="{ width: `${progress}%` }" />
+    <span aria-hidden="true" class="bg-lp-bg h-1 overflow-hidden rounded-xs">
+      <span class="bg-lp-accent block h-1 transition-[width]" :style="{ width: `${progress}%` }" />
     </span>
     <ol class="m-0 flex list-none flex-col gap-0.5 p-0">
       <li v-for="item in items" :key="item.chapter.section">
         <a
           :href="`#${item.chapter.anchor}`"
           :aria-current="item.active ? 'location' : undefined"
-          class="text-navy hover:bg-linen flex items-center gap-2.5 rounded-xl px-2.5 py-2 no-underline"
-          :class="{ 'bg-apricot hover:bg-apricot': item.active }"
+          class="text-lp-primary hover:bg-lp-bg flex items-center gap-2.5 rounded-xl px-2.5 py-2 no-underline"
+          :class="{ 'bg-lp-meepy hover:bg-lp-meepy': item.active }"
           @click="emit('navigate')"
         >
           <span
             aria-hidden="true"
             class="font-display flex size-6.5 shrink-0 items-center justify-center rounded-full text-sm font-semibold"
-            :class="item.active ? 'bg-navy text-white' : item.read ? 'bg-mint text-teal-ink' : 'bg-sand text-navy'"
+            :class="item.active ? 'bg-lp-primary text-white' : item.read ? 'bg-lp-success-tint text-lp-success' : 'bg-lp-bg text-lp-primary'"
           >
             <UiBaseIcon v-if="item.read" name="check" :size="15" :stroke-width="2.4" />
             <template v-else>{{ item.number }}</template>
           </span>
           <span class="flex flex-1 flex-col leading-[1.3]">
             <span class="text-base" :class="item.active ? 'font-bold' : 'font-semibold'">{{ item.title }}</span>
-            <span class="text-ink-soft text-[13.5px]">{{ item.meta }}</span>
+            <span class="text-lp-ink-2 text-[13.5px]">{{ item.meta }}</span>
           </span>
         </a>
         <ol
@@ -90,11 +90,11 @@ const hasSpecific = computed(() => items.value.some((item) => item.steps.some((s
               :href="`#${step.anchor}`"
               :aria-current="step.anchor === activeStep ? 'location' : undefined"
               class="ml-3 flex items-center gap-2 border-l-2 py-1.5 pr-2.5 pl-3.5 text-[15px] no-underline"
-              :class="step.anchor === activeStep ? 'border-accent text-navy font-bold' : 'border-[#E7E0D5] text-ink-soft'"
+              :class="step.anchor === activeStep ? 'border-lp-accent text-lp-primary font-bold' : 'border-lp-line text-lp-ink-2'"
               @click="emit('navigate')"
             >
               <span class="line-clamp-1 flex-1">{{ step.label }}</span>
-              <span v-if="step.specific" class="bg-accent size-2 shrink-0 rounded-full">
+              <span v-if="step.specific" class="bg-lp-accent size-2 shrink-0 rounded-full">
                 <span class="sr-only">{{ t('rules.sheet.specificLegend') }}</span>
               </span>
             </a>
@@ -102,8 +102,8 @@ const hasSpecific = computed(() => items.value.some((item) => item.steps.some((s
         </ol>
       </li>
     </ol>
-    <p v-if="hasSpecific" class="text-ink-soft m-0 flex items-center gap-1.5 text-[13.5px]">
-      <span aria-hidden="true" class="bg-accent size-2 rounded-full" />{{ t('rules.sheet.specificLegend') }}
+    <p v-if="hasSpecific" class="text-lp-ink-2 m-0 flex items-center gap-1.5 text-[13.5px]">
+      <span aria-hidden="true" class="bg-lp-accent size-2 rounded-full" />{{ t('rules.sheet.specificLegend') }}
     </p>
   </nav>
 </template>

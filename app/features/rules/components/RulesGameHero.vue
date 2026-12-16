@@ -46,35 +46,35 @@ const chips = computed(() => {
 </script>
 
 <template>
-  <section class="bg-mist px-4 pt-4.5 pb-5.5 lg:px-12 lg:pt-8 lg:pb-9">
+  <section class="bg-sand-line px-4 pt-4.5 pb-5.5 lg:px-12 lg:pt-8 lg:pb-9">
     <div class="mx-auto flex max-w-[1240px] flex-col gap-3.5 lg:gap-5">
-      <nav :aria-label="t('rules.game.breadcrumb')" class="text-ink-soft text-sm lg:text-[14.5px]">
-        <NuxtLink :to="rulesPath" class="text-navy font-semibold no-underline hover:underline">{{ t('rules.nav.rules') }}</NuxtLink>
+      <nav :aria-label="t('rules.game.breadcrumb')" class="text-lp-ink-2 text-sm lg:text-[14.5px]">
+        <NuxtLink :to="rulesPath" class="text-lp-primary font-semibold no-underline hover:underline">{{ t('rules.nav.rules') }}</NuxtLink>
         <span aria-hidden="true"> › </span>
         <span>{{ name ?? t('rules.game.titleFallback') }}</span>
       </nav>
       <div class="flex flex-col gap-3.5 lg:flex-row lg:items-center lg:gap-8">
         <div
-          class="grid min-w-0 flex-1 grid-cols-[72px_1fr] items-center gap-x-3.5 gap-y-3.5 lg:grid-cols-[140px_1fr] lg:gap-x-8 lg:gap-y-3"
+          class="grid min-w-0 flex-1 grid-cols-[72px_1fr] items-center gap-x-3.5 gap-y-3.5 lg:grid-cols-[148px_1fr] lg:gap-x-8 lg:gap-y-3"
         >
           <span
-            class="bg-cream size-18 shrink-0 overflow-hidden rounded-[18px] lg:row-span-4 lg:size-35 lg:rounded-[28px]"
+            class="bg-lp-tint size-18 shrink-0 overflow-hidden rounded-[18px] lg:row-span-4 lg:size-37 lg:rounded-[34px]"
             aria-hidden="true"
           >
             <img v-if="imageUrl" :src="imageUrl" alt="" class="size-full object-cover" />
           </span>
           <h1
-            class="font-display text-navy m-0 text-[30px] leading-[1.1] font-semibold tracking-[-0.6px] lg:self-end lg:text-[52px] lg:leading-[1.05] lg:tracking-[-1.2px]"
+            class="font-display text-lp-primary m-0 text-[30px] leading-[1.1] font-semibold tracking-[-0.6px] lg:self-end lg:text-[52px] lg:leading-[1.05] lg:tracking-[-1.2px]"
           >
             {{ title }}
           </h1>
           <p
             v-if="description"
-            class="col-span-2 m-0 text-[16.5px] leading-normal text-[#2B3036] lg:col-span-1 lg:col-start-2 lg:max-w-140 lg:text-[19px]"
+            class="col-span-2 m-0 text-[16.5px] leading-normal text-lp-ink lg:col-span-1 lg:col-start-2 lg:max-w-140 lg:text-[19px]"
           >
             {{ description }}
           </p>
-          <span v-if="subtitle" class="text-ink-soft col-span-2 text-[15px] lg:col-span-1 lg:col-start-2 lg:text-base">
+          <span v-if="subtitle" class="text-lp-ink-2 col-span-2 text-[15px] lg:col-span-1 lg:col-start-2 lg:text-base">
             {{ subtitle }}
           </span>
           <ul
@@ -84,7 +84,7 @@ const chips = computed(() => {
             <li
               v-for="chip in chips"
               :key="chip"
-              class="text-navy flex h-8 items-center rounded-full bg-white/70 px-3 text-sm font-semibold lg:h-8.5 lg:px-3.5 lg:text-[15px]"
+              class="text-lp-primary flex h-8 items-center rounded-full bg-white/70 px-3 text-sm font-semibold lg:h-8.5 lg:px-3.5 lg:text-[15px]"
             >
               {{ chip }}
             </li>
