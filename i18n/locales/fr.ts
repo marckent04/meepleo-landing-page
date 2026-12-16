@@ -277,6 +277,7 @@ export default {
     terms: 'Conditions d’utilisation',
     contact: 'Contact',
     copyright: '© {year} Meepleo',
+    deleteAccount: 'Supprimer mon compte',
   },
   legal: {
     backToSite: 'Retour au site',
@@ -789,6 +790,63 @@ export default {
       unlimited: 'Illimité dans l’appli',
       quotaReached: 'Tu as posé toutes tes questions du jour sans compte. Reviens demain, ou continue dans l’appli.',
       error: 'Meepy n’a pas pu répondre. Réessaie dans un instant.',
+    },
+  },
+  accountDeletion: {
+    seoTitle: 'Supprimer mon compte · Meepleo',
+    seoDescription:
+      'Supprime ton compte Meepleo et tes données sans passer par l’appli : connecte-toi, confirme, c’est fait.',
+    title: 'Supprimer mon compte',
+    lead: 'Pas besoin de l’appli : connecte-toi avec ton e-mail et ton mot de passe, puis confirme la suppression.',
+    signIn: {
+      formLabel: 'Connexion au compte à supprimer',
+      title: 'Connecte-toi',
+      text: 'On vérifie que le compte est bien le tien. Tes identifiants ne servent qu’à cette suppression.',
+      emailLabel: 'E-mail du compte',
+      emailPlaceholder: "ton{'@'}email.fr",
+      passwordLabel: 'Mot de passe',
+      submit: 'Continuer',
+      submitting: 'Connexion…',
+    },
+    confirm: {
+      title: 'Supprimer ton compte ?',
+      signedInAs: 'Connecté au compte',
+      warning:
+        'Ton compte, tes joueurs, tes groupes, tes conversations avec Meepy et les notes de tes parties seront effacés tout de suite, et tu seras déconnecté de tous tes appareils. Rien ne pourra être restauré.',
+      submit: 'Supprimer définitivement',
+      submitting: 'Suppression…',
+      cancel: 'Garder mon compte',
+    },
+    deleted: {
+      title: 'Ton compte est supprimé',
+      text: 'Tu as été déconnecté de tous tes appareils. Tu peux revenir quand tu veux avec le même e-mail.',
+    },
+    errors: {
+      invalidCredentials:
+        'E-mail ou mot de passe incorrect. Si tu t’es inscrit avec Google, ton compte n’a pas de mot de passe : vois l’encadré « Compte Google ».',
+      tooManyRequests: 'Trop de tentatives. Réessaie dans une minute.',
+      network: 'Impossible de joindre Meepleo. Vérifie ta connexion et réessaie.',
+      sessionExpired: 'Ta session a expiré. Connecte-toi à nouveau pour confirmer la suppression.',
+      generic: 'La suppression n’a pas pu aboutir. Réessaie dans un instant.',
+    },
+    info: {
+      deleted: {
+        title: 'Ce qui est effacé',
+        text: 'Ton compte et tes données personnelles : joueurs, groupes, conversations avec Meepy, notes et noms des joueurs de tes parties.',
+      },
+      kept: {
+        title: 'Ce qui reste, anonyme',
+        text: 'Des statistiques sans lien avec toi (parties, scores, jeux possédés ou souhaités), qui ne permettent plus de t’identifier.',
+      },
+      google: {
+        title: 'Compte Google',
+        text: 'Un compte créé avec Google n’a pas de mot de passe. Supprime-le depuis l’appli (Profil › Confidentialité › Supprimer mon compte) ou envoie-nous une demande.',
+        link: 'Demander la suppression',
+      },
+    },
+    privacyCard: {
+      label: 'Tes données, ton choix',
+      title: 'Supprimer mon compte en ligne',
     },
   },
 }

@@ -13,6 +13,7 @@ const LEGAL_LINKS = [
   { key: 'privacy', path: '/privacy' },
   { key: 'terms', path: '/terms' },
   { key: 'contact', path: '/contact' },
+  { key: 'deleteAccount', path: '/delete-account' },
 ] as const
 
 const links = computed(() =>

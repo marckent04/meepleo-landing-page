@@ -277,6 +277,7 @@ export default {
     terms: 'Terms of use',
     contact: 'Contact',
     copyright: '© {year} Meepleo',
+    deleteAccount: 'Delete my account',
   },
   legal: {
     backToSite: 'Back to the site',
@@ -783,6 +784,63 @@ export default {
       unlimited: 'Unlimited in the app',
       quotaReached: 'You’ve asked all your questions for today without an account. Come back tomorrow, or keep going in the app.',
       error: 'Meepy couldn’t answer. Please try again in a moment.',
+    },
+  },
+  accountDeletion: {
+    seoTitle: 'Delete my account · Meepleo',
+    seoDescription:
+      'Delete your Meepleo account and your data without the app: sign in, confirm, done.',
+    title: 'Delete my account',
+    lead: 'No app needed: sign in with your e-mail and password, then confirm the deletion.',
+    signIn: {
+      formLabel: 'Sign in to the account to delete',
+      title: 'Sign in',
+      text: 'We check that the account is yours. Your credentials are only used for this deletion.',
+      emailLabel: 'Account e-mail',
+      emailPlaceholder: "you{'@'}email.com",
+      passwordLabel: 'Password',
+      submit: 'Continue',
+      submitting: 'Signing in…',
+    },
+    confirm: {
+      title: 'Delete your account?',
+      signedInAs: 'Signed in to the account',
+      warning:
+        'Your account, players, groups, conversations with Meepy and play notes will be erased right away, and you will be signed out on all your devices. Nothing can be restored.',
+      submit: 'Delete permanently',
+      submitting: 'Deleting…',
+      cancel: 'Keep my account',
+    },
+    deleted: {
+      title: 'Your account is deleted',
+      text: 'You are signed out on all your devices. Come back anytime with the same e-mail.',
+    },
+    errors: {
+      invalidCredentials:
+        'Wrong e-mail or password. If you signed up with Google, your account has no password: see the “Google account” box.',
+      tooManyRequests: 'Too many attempts. Try again in a minute.',
+      network: 'Meepleo cannot be reached. Check your connection and try again.',
+      sessionExpired: 'Your session expired. Sign in again to confirm the deletion.',
+      generic: 'The deletion could not be completed. Please try again in a moment.',
+    },
+    info: {
+      deleted: {
+        title: 'What is erased',
+        text: 'Your account and your personal data: players, groups, conversations with Meepy, play notes and player names.',
+      },
+      kept: {
+        title: 'What remains, anonymous',
+        text: 'Statistics with no link to you (plays, scores, owned or wished games), which can no longer identify you.',
+      },
+      google: {
+        title: 'Google account',
+        text: 'An account created with Google has no password. Delete it from the app (Profile › Privacy › Delete my account) or send us a request.',
+        link: 'Request deletion',
+      },
+    },
+    privacyCard: {
+      label: 'Your data, your choice',
+      title: 'Delete my account online',
     },
   },
 }
