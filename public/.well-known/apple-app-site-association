@@ -3,7 +3,7 @@
     "details": [
       {
         "appIDs": ["RM788C3ZU3.app.meepleo.mobile"],
-        "components": [{ "/": "/s/*" }]
+        "components": [{ "/": "/s/*" }, { "/": "/i/*" }, { "/": "/ami/*" }]
       }
     ]
   }
