@@ -13,14 +13,14 @@ useHead({
     { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' },
     {
       rel: 'stylesheet',
-      href: 'https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&family=DM+Sans:wght@400;500;600&display=swap',
+      href: 'https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&family=DM+Sans:wght@400;500;600&family=Atkinson+Hyperlegible+Next:wght@400;500;600;700&display=swap',
     },
   ],
 })
 </script>
 
 <template>
-  <div class="bg-page text-ink min-h-screen overflow-x-clip font-sans">
+  <div class="bg-lp-bg text-lp-ink font-legible min-h-screen overflow-x-clip">
     <slot />
   </div>
 </template>

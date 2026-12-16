@@ -7,7 +7,6 @@ const localePath = useLocalePath()
 
 const homePath = computed(() => localePath('/'))
 
-useLegibleFont()
 useSeoMeta({
   title: () => t('accountDeletion.seoTitle'),
   description: () => t('accountDeletion.seoDescription'),
@@ -17,7 +16,7 @@ useSeoMeta({
 </script>
 
 <template>
-  <div class="bg-lp-bg text-lp-ink font-legible">
+  <div>
     <LegalHeader />
     <main class="px-5 pt-8 pb-12 lg:px-12 lg:pt-16 lg:pb-24">
       <div class="mx-auto flex max-w-[1100px] flex-col gap-6 lg:flex-row lg:items-start lg:gap-14">
