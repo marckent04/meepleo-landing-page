@@ -455,6 +455,7 @@ export default {
         intro: 'Only with service providers that help us run Meepleo, and only for that purpose:',
         hosting: 'Data hosting: {dataHost}, with servers located in the European Union.',
         ai: 'Meepy assistant: {aiProvider}, which processes your questions without using them to train its models.',
+        analytics: 'App usage statistics and crash reports: {analyticsProvider}.',
         signIn: 'Google, if you sign in with your Google account.',
         transfers:
           'If a provider is located outside the European Union, the transfer is governed by the European Commission’s standard contractual clauses.',
@@ -465,6 +466,7 @@ export default {
           'Your account and game data: as long as your account is active, then 30 days after it is deleted.',
         meepy: 'Your questions to Meepy: {meepyRetentionMonths} months, then they are deleted.',
         waitlist: 'Your waitlist e-mail: until the release is announced, or until you unsubscribe.',
+        crashReports: 'Crash reports: {crashReportRetentionDays} days.',
       },
       rights: {
         title: 'Your rights',
@@ -495,19 +497,37 @@ export default {
     seoDescription: 'Who publishes Meepleo and who hosts this website.',
     title: 'Legal notice',
     lead: 'Information about the publisher and the host of this website, as required by the French law on confidence in the digital economy (LCEN).',
+    summary: {
+      personal: 'Meepleo is published by a private individual, on a non-commercial basis.',
+      free: 'The app is free and ad-free.',
+      contact: 'A question? A single e-mail address to reach us.',
+      games: 'Game names belong to their publishers.',
+    },
     sections: {
       publisher: {
         title: 'Publisher',
         text: 'This website and the Meepleo app are published by {publisher}, a private individual, on a non-professional basis. As allowed by article 6 of the LCEN, their personal contact details have been provided to the host.',
+        director: 'Publication director: {publisher}.',
         contact: 'Contact: {contactEmail}.',
       },
-      director: {
-        title: 'Publication director',
-        text: '{publisher}.',
-      },
       hosting: {
-        title: 'Hosting',
+        title: 'Host',
         text: 'This website is hosted by {siteHost}, Gordon House, Barrow Street, Dublin 4, Ireland.',
+      },
+      distribution: {
+        title: 'App distribution',
+        text: 'The app is distributed on the App Store (Apple) and on Google Play (Google), under the terms of each of these platforms.',
+      },
+      ip: {
+        title: 'Intellectual property',
+        brand:
+          'The Meepleo name, the logo, the Meepy character, the illustrations and the texts of this website belong to {publisher}. Any reproduction without permission is prohibited.',
+        games:
+          'The names, artwork and rules of the board games mentioned belong to their respective publishers and designers. Meepleo is not affiliated with any publisher.',
+      },
+      credits: {
+        title: 'Credits',
+        text: 'Outfit, DM Sans and Atkinson Hyperlegible Next fonts, under the SIL Open Font License.',
       },
       data: {
         title: 'Personal data',
