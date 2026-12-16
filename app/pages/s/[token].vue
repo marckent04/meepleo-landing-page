@@ -35,6 +35,6 @@ await navigateTo(localePath({ name: 'invitation-token', params: { token } }, loc
 
 <template>
   <main class="flex min-h-screen items-center justify-center p-5">
-    <p role="status" class="text-ink-muted m-0 text-base">{{ t('invitation.loading') }}</p>
+    <p role="status" class="text-lp-ink-2 m-0 text-base">{{ t('invitation.loading') }}</p>
   </main>
 </template>

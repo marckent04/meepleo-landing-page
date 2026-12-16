@@ -11,8 +11,8 @@ const { title, text, role = 'status' } = defineProps<Props>()
 
 <template>
   <div :role="role" class="flex flex-col items-start gap-3">
-    <h1 class="font-display text-navy m-0 text-[28px] leading-[1.15] font-semibold lg:text-[34px]">{{ title }}</h1>
-    <p class="m-0 text-[17px] leading-normal text-[#4A5159]">{{ text }}</p>
+    <h1 class="font-display text-lp-primary m-0 text-[28px] leading-[1.15] font-semibold lg:text-[34px]">{{ title }}</h1>
+    <p class="m-0 text-[17px] leading-normal text-lp-ink-2">{{ text }}</p>
     <slot />
   </div>
 </template>

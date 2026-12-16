@@ -13,7 +13,7 @@ const voteGameId = defineModel<string | null>({ required: true })
 const { t } = useI18n()
 
 /** Tints of the cover placeholder, by position (as in the design). */
-const PLACEHOLDER_TINTS = ['bg-[#E2F2F9]', 'bg-mint', 'bg-[#FDF0D5]']
+const PLACEHOLDER_TINTS = ['bg-sand-line', 'bg-lp-success-tint', 'bg-lp-tint']
 
 const options = computed(() =>
   games.map((game, index) => ({
@@ -36,15 +36,15 @@ function toggle(gameId: string) {
 <template>
   <fieldset class="m-0 flex flex-col gap-2.5 border-0 p-0" :disabled="disabled">
     <legend class="mb-1 p-0 text-base font-semibold">{{ t('invitation.voteLegend') }}</legend>
-    <p class="text-ink-muted m-0 text-[14.5px] lg:text-[15px]">{{ hint }}</p>
+    <p class="text-lp-ink-2 m-0 text-[14.5px] lg:text-[15px]">{{ hint }}</p>
     <div class="flex flex-col gap-2 lg:grid lg:grid-cols-3 lg:gap-3.5" :class="{ 'opacity-50': disabled }">
       <button
         v-for="game in options"
         :key="game.id"
         type="button"
         :aria-pressed="game.selected"
-        class="text-ink relative flex items-center gap-3 rounded-2xl bg-white py-2.5 pr-3 pl-2.5 text-left disabled:cursor-not-allowed lg:flex-col lg:items-stretch lg:gap-2.5 lg:rounded-[18px] lg:p-3"
-        :class="game.selected ? 'border-navy border-2' : 'border border-[#DEE2E6]'"
+        class="text-lp-ink relative flex items-center gap-3 rounded-2xl bg-white py-2.5 pr-3 pl-2.5 text-left disabled:cursor-not-allowed lg:flex-col lg:items-stretch lg:gap-2.5 lg:rounded-[18px] lg:p-3"
+        :class="game.selected ? 'border-lp-primary border-2' : 'border border-lp-line'"
         @click="toggle(game.id)"
       >
         <img
@@ -57,14 +57,14 @@ function toggle(gameId: string) {
         <span class="flex-1 text-[16.5px] font-semibold">{{ game.name }}</span>
         <span
           v-if="game.selected"
-          class="bg-navy flex size-6.5 shrink-0 items-center justify-center rounded-full text-white lg:absolute lg:top-2.5 lg:right-2.5"
+          class="bg-lp-primary flex size-6.5 shrink-0 items-center justify-center rounded-full text-white lg:absolute lg:top-2.5 lg:right-2.5"
         >
           <UiBaseIcon name="check" :size="14" :stroke-width="3" />
         </span>
         <span
           v-else
           aria-hidden="true"
-          class="border-line-strong box-border size-6.5 shrink-0 rounded-full border-2 lg:hidden"
+          class="border-lp-line box-border size-6.5 shrink-0 rounded-full border-2 lg:hidden"
         />
       </button>
     </div>
