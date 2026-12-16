@@ -8,42 +8,44 @@ const { logoTo = '#top' } = defineProps<Props>()
 const { t } = useI18n()
 const localePath = useLocalePath()
 
-const LEGAL_LINKS = [
+const FOOTER_LINKS = [
   { key: 'legal', path: '/legal-notice' },
-  { key: 'privacy', path: '/privacy' },
   { key: 'terms', path: '/terms' },
+  { key: 'privacy', path: '/privacy' },
   { key: 'contact', path: '/contact' },
+  { key: 'rules', path: '/rules' },
   { key: 'deleteAccount', path: '/delete-account' },
 ] as const
 
 const links = computed(() =>
-  LEGAL_LINKS.map(({ key, path }) => ({
+  FOOTER_LINKS.map(({ key, path }) => ({
     key,
     label: t(`footer.${key}`),
     to: localePath(path),
   })),
 )
-const copyright = computed(() => t('footer.copyright', { year: new Date().getFullYear() }))
 </script>
 
 <template>
-  <footer class="border-line bg-page border-t px-5 py-8 lg:px-12 lg:py-10">
+  <footer class="border-lp-line border-t">
     <div
-      class="mx-auto flex max-w-[1200px] flex-col gap-5 lg:flex-row lg:flex-wrap lg:items-center lg:justify-between lg:gap-6"
+      class="mx-auto flex max-w-[1200px] flex-col gap-3.5 px-5 pt-6 pb-8 lg:flex-row lg:items-center lg:gap-6 lg:px-10 lg:pt-8 lg:pb-10"
     >
       <LandingLogo size="small" :to="logoTo" />
-      <nav :aria-label="t('footer.label')" class="flex flex-wrap gap-x-5.5 gap-y-3.5 lg:gap-7">
+      <nav
+        :aria-label="t('footer.label')"
+        class="text-lp-ink-2 flex flex-wrap gap-x-4.5 gap-y-2.5 text-[15.5px] lg:ml-auto lg:gap-5.5"
+      >
         <NuxtLink
           v-for="link in links"
           :key="link.key"
           :to="link.to"
-          class="text-ink hover:text-navy text-[14.5px] no-underline"
-          exact-active-class="text-navy! font-semibold underline!"
+          class="hover:text-lp-ink no-underline"
+          exact-active-class="text-lp-ink! font-semibold underline!"
         >
           {{ link.label }}
         </NuxtLink>
       </nav>
-      <span class="text-ink-muted text-sm">{{ copyright }}</span>
     </div>
   </footer>
 </template>

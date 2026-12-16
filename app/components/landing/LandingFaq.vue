@@ -2,7 +2,7 @@
 const { t } = useI18n()
 const { storesEnabled } = useStoresEnabled()
 
-const QUESTIONS = ['friends', 'dictation', 'tonight', 'missing', 'mistakes', 'scoring'] as const
+const QUESTIONS = ['free', 'account', 'missing', 'mistakes', 'everyone'] as const
 
 const questions = computed(() =>
   (storesEnabled.value ? QUESTIONS : (['release', ...QUESTIONS] as const)).map((key) => ({
@@ -14,21 +14,34 @@ const questions = computed(() =>
 </script>
 
 <template>
-  <LandingSection id="faq" tone="white">
-    <div class="flex flex-col gap-4 lg:flex-row lg:gap-16">
-      <div class="lg:flex-[1_1_320px]">
-        <LandingSectionHeading :eyebrow="t('faq.eyebrow')" :title="t('faq.title')" />
-      </div>
-      <div class="flex flex-col lg:flex-[2_1_560px]">
-        <div
-          v-for="item in questions"
-          :key="item.key"
-          class="border-line flex flex-col gap-2 border-b py-5 last:border-b-0 lg:py-6.5"
-        >
-          <h3 class="text-ink m-0 text-[17px] font-semibold lg:text-[19px]">{{ item.question }}</h3>
-          <p class="text-ink-muted m-0 text-base leading-relaxed">{{ item.answer }}</p>
-        </div>
-      </div>
+  <section
+    id="faq"
+    class="mx-auto max-w-[1200px] scroll-mt-20 px-5 pb-10 lg:grid lg:grid-cols-[1fr_1.6fr] lg:gap-15 lg:px-10 lg:pb-22.5"
+  >
+    <div class="flex flex-col gap-3">
+      <span class="text-lp-accent hidden text-sm font-bold tracking-[0.8px] uppercase lg:inline">{{ t('faq.eyebrow') }}</span>
+      <h2
+        class="font-display m-0 mb-1.5 text-[30px] leading-9 font-bold tracking-[-0.6px] lg:mb-0 lg:text-[40px] lg:leading-[46px]"
+      >
+        <span class="lg:hidden">{{ t('faq.titleShort') }}</span>
+        <span class="hidden lg:inline">{{ t('faq.title') }}</span>
+      </h2>
     </div>
-  </LandingSection>
+    <div>
+      <details
+        v-for="(item, index) in questions"
+        :key="item.key"
+        :open="index === 0"
+        class="group border-lp-line border-b py-4.5"
+      >
+        <summary
+          class="flex cursor-pointer list-none justify-between gap-4 font-semibold [&::-webkit-details-marker]:hidden"
+        >
+          {{ item.question }}
+          <UiBaseIcon name="chevronDown" :size="22" class="text-lp-ink-2 transition-transform group-open:rotate-180" />
+        </summary>
+        <p class="text-lp-ink-2 mt-2.5 mb-0 leading-[1.55]">{{ item.answer }}</p>
+      </details>
+    </div>
+  </section>
 </template>
