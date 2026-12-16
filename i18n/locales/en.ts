@@ -615,10 +615,6 @@ export default {
     promo: {
       title: 'The night’s scores, in your pocket',
       text: 'With the app, you get the rules, the score sheets and the games you played together. Free.',
-      iosLine: 'Download on the',
-      ios: 'App Store',
-      androidLine: 'Get it on',
-      android: 'Google Play',
     },
     sent: {
       title: 'Got it, {name}!',
@@ -862,6 +858,28 @@ export default {
     privacyCard: {
       label: 'Your data, your choice',
       title: 'Delete my account online',
+    },
+  },
+  appLink: {
+    open: 'Open in Meepleo',
+    soon: 'Coming soon to iPhone and Android · free',
+    stores: {
+      iosLine: 'Download on the',
+      ios: 'App Store',
+      androidLine: 'Get it on',
+      android: 'Google Play',
+    },
+  },
+  friendInvite: {
+    seoTitle: 'Friend invitation · Meepleo',
+    opening: 'Opening the invitation…',
+    title: 'You’re invited to be friends on Meepleo',
+    text: 'Open this link in the Meepleo app to accept: you’ll see the games you played together and each other’s collections.',
+    codeLabel: 'Friend code:',
+    noApp: 'Don’t have the app yet? Install it for free, then open this link again.',
+    invalid: {
+      title: 'This friend link doesn’t work',
+      text: 'Check the link you received, or ask your friend to send it again.',
     },
   },
 }

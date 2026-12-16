@@ -109,7 +109,7 @@ onMounted(() => {
             :guests="invitation.guests"
             :class="{ 'hidden lg:block': view === 'sent' }"
           />
-          <InvitationAppPromo />
+          <InvitationAppPromo :token="token" />
         </aside>
       </div>
     </main>

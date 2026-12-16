@@ -622,10 +622,6 @@ export default {
     promo: {
       title: 'Les scores de la soirée, dans ta poche',
       text: 'Avec l’appli, tu retrouves les règles, les feuilles de score et les parties jouées ensemble. Gratuit.',
-      iosLine: 'Télécharger sur',
-      ios: 'App Store',
-      androidLine: 'Disponible sur',
-      android: 'Google Play',
     },
     sent: {
       title: 'C’est noté, {name} !',
@@ -869,6 +865,28 @@ export default {
     privacyCard: {
       label: 'Tes données, ton choix',
       title: 'Supprimer mon compte en ligne',
+    },
+  },
+  appLink: {
+    open: 'Ouvrir dans Meepleo',
+    soon: 'Bientôt sur iPhone et Android · gratuit',
+    stores: {
+      iosLine: 'Télécharger sur',
+      ios: 'App Store',
+      androidLine: 'Disponible sur',
+      android: 'Google Play',
+    },
+  },
+  friendInvite: {
+    seoTitle: 'Invitation à devenir amis · Meepleo',
+    opening: 'Ouverture de l’invitation…',
+    title: 'On t’invite à devenir amis sur Meepleo',
+    text: 'Ouvre ce lien dans l’appli Meepleo pour accepter : vous verrez vos parties jouées ensemble et vos ludothèques.',
+    codeLabel: 'Code ami :',
+    noApp: 'Pas encore l’appli ? Installe-la gratuitement, puis rouvre ce lien.',
+    invalid: {
+      title: 'Ce lien ami ne fonctionne pas',
+      text: 'Vérifie le lien reçu, ou demande à ton ami de te le renvoyer.',
     },
   },
 }
