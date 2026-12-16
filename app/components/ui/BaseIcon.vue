@@ -13,6 +13,8 @@ export type IconName =
   | 'chevronDown'
   | 'players'
   | 'eyeOff'
+  | 'smartphone'
+  | 'play'
 
 interface Props {
   name: IconName
@@ -42,6 +44,8 @@ const PATHS: Record<IconName, string[]> = {
     'M3 3l18 18M10.6 6.2A9.7 9.7 0 0 1 12 6c5 0 8.5 4.5 9 6-.3.9-1.2 2.4-2.6 3.7M6.4 7.9C4.5 9.2 3.3 11 3 12c.5 1.5 4 6 9 6 1.5 0 2.9-.4 4.1-1',
     'M9.9 9.9a3 3 0 0 0 4.2 4.2',
   ],
+  smartphone: ['M9 2.5h6a2.5 2.5 0 0 1 2.5 2.5v14a2.5 2.5 0 0 1-2.5 2.5H9A2.5 2.5 0 0 1 6.5 19V5A2.5 2.5 0 0 1 9 2.5z', 'M10.5 18.5h3'],
+  play: ['M5 3.5v17l15-8.5z'],
 }
 
 const paths = computed(() => PATHS[name])

@@ -8,23 +8,28 @@ useSeoMeta({
   ogTitle: () => t('seo.title'),
   ogDescription: () => t('seo.description'),
 })
+
+// The landing design uses Atkinson Hyperlegible Next for body text and Outfit 700 for headings.
+useHead({
+  link: [
+    {
+      rel: 'stylesheet',
+      href: 'https://fonts.googleapis.com/css2?family=Outfit:wght@700&family=Atkinson+Hyperlegible+Next:wght@400;500;600;700&display=swap',
+    },
+  ],
+})
 </script>
 
 <template>
-  <div>
+  <div class="bg-lp-bg text-lp-ink font-legible text-lg">
     <LandingHeader />
     <main>
       <LandingHero />
+      <LandingHowItWorks />
       <LandingFeatures />
-      <LandingMeepy />
-      <LandingShowcase feature="dictation" />
-      <LandingPrepare />
-      <LandingShowcase feature="tonight" />
-      <LandingCollection />
-      <LandingShowcase feature="friends" />
       <LandingPricing v-if="pricingEnabled" />
-      <LandingFaq />
       <LandingDownload />
+      <LandingFaq />
     </main>
     <LandingFooter />
   </div>
