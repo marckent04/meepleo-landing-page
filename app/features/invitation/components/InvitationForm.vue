@@ -68,7 +68,7 @@ async function onSubmit() {
         required
         maxlength="40"
         autocomplete="given-name"
-        class="border-line-strong text-ink box-border h-13 w-full rounded-[14px] border bg-white px-4 text-[17px]"
+        class="border-lp-line text-lp-ink box-border h-13 w-full rounded-[14px] border bg-white px-4 text-[17px]"
       />
     </div>
 
@@ -81,7 +81,7 @@ async function onSubmit() {
           type="button"
           :aria-pressed="item.pressed"
           class="h-12.5 flex-1 rounded-[14px] border text-[16.5px] font-semibold lg:h-13 lg:text-[17px]"
-          :class="item.pressed ? 'bg-navy border-navy text-white' : 'text-ink border-[#DEE2E6] bg-white'"
+          :class="item.pressed ? 'bg-lp-primary border-lp-primary text-white' : 'text-lp-ink border-lp-line bg-white'"
           @click="selectResponse(item.answer)"
         >
           {{ item.label }}
@@ -105,11 +105,11 @@ async function onSubmit() {
       <button
         type="submit"
         :disabled="!canSubmit"
-        class="bg-navy flex h-14 items-center justify-center rounded-2xl text-lg font-semibold text-white disabled:cursor-not-allowed disabled:opacity-60 lg:h-14.5 lg:px-9"
+        class="bg-lp-primary flex h-14 items-center justify-center rounded-2xl text-lg font-semibold text-white disabled:cursor-not-allowed disabled:opacity-60 lg:h-14.5 lg:px-9"
       >
         {{ submitLabel }}
       </button>
-      <span class="text-ink-muted text-center text-[14.5px] lg:text-left lg:text-[15px]">{{ t('invitation.noAccount') }}</span>
+      <span class="text-lp-ink-2 text-center text-[14.5px] lg:text-left lg:text-[15px]">{{ t('invitation.noAccount') }}</span>
     </div>
   </form>
 </template>

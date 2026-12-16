@@ -58,9 +58,9 @@ onMounted(() => {
     <main class="px-4 pt-6 pb-10 lg:px-12 lg:pt-14 lg:pb-20">
       <div class="mx-auto flex max-w-[1100px] flex-col gap-5 lg:flex-row lg:items-start lg:gap-8">
         <section
-          class="border-line flex min-w-0 flex-1 flex-col gap-5.5 rounded-[22px] border bg-white px-4.5 py-5.5 lg:gap-7 lg:rounded-3xl lg:px-10 lg:py-9"
+          class="border-lp-line flex min-w-0 flex-1 flex-col gap-5.5 rounded-[22px] border bg-white px-4.5 py-5.5 lg:gap-7 lg:rounded-3xl lg:px-10 lg:py-9"
         >
-          <p v-if="view === 'loading'" role="status" class="text-ink-muted m-0 text-base">
+          <p v-if="view === 'loading'" role="status" class="text-lp-ink-2 m-0 text-base">
             {{ t('invitation.loading') }}
           </p>
           <InvitationMessage
@@ -68,7 +68,7 @@ onMounted(() => {
             :title="t('invitation.notFound.title')"
             :text="t('invitation.notFound.text')"
           >
-            <NuxtLink :to="homePath" class="text-navy font-semibold">{{ t('invitation.discover') }}</NuxtLink>
+            <NuxtLink :to="homePath" class="text-lp-primary font-semibold">{{ t('invitation.discover') }}</NuxtLink>
           </InvitationMessage>
           <InvitationMessage
             v-else-if="view === 'error'"
@@ -78,7 +78,7 @@ onMounted(() => {
           >
             <button
               type="button"
-              class="bg-navy h-12 rounded-2xl px-6 text-base font-semibold text-white"
+              class="bg-lp-primary h-12 rounded-2xl px-6 text-base font-semibold text-white"
               @click="refresh()"
             >
               {{ t('invitation.loadError.retry') }}
@@ -99,7 +99,7 @@ onMounted(() => {
           />
           <template v-else-if="invitation">
             <InvitationEvent :invitation="invitation" />
-            <div class="bg-line h-px" />
+            <div class="bg-lp-line h-px" />
             <InvitationForm :invitation="invitation" @sent="onSent" />
           </template>
         </section>
