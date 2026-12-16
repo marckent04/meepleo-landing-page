@@ -19,10 +19,10 @@ useSeoMeta({
     <LegalPage name="privacy" see-also="terms">
       <NuxtLink
         :to="deleteAccountPath"
-        class="border-line text-navy hover:border-navy flex items-center justify-between gap-3 rounded-[18px] border bg-white px-5 py-4.5 no-underline"
+        class="border-lp-line text-lp-primary hover:border-lp-primary flex items-center justify-between gap-3 rounded-[18px] border bg-white px-5 py-4.5 no-underline"
       >
         <span class="flex flex-col gap-0.5">
-          <span class="text-ink-muted text-[13px]">{{
+          <span class="text-lp-ink-2 text-[13px]">{{
             t('accountDeletion.privacyCard.label')
           }}</span>
           <span class="text-[17px] font-semibold">{{

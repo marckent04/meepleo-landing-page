@@ -38,6 +38,8 @@ export const LEGAL_INFO = {
   aiProvider: 'Anthropic (Claude)',
   siteHost: 'Google Ireland Limited (Firebase Hosting)',
   meepyRetentionMonths: 3,
+  analyticsProvider: 'Google Firebase (Analytics, Crashlytics)',
+  crashReportRetentionDays: 90,
 } as const
 
 export const TERMS_DOCUMENT: LegalDocument = {
@@ -132,13 +134,13 @@ export const PRIVACY_DOCUMENT: LegalDocument = {
       id: 'sharing',
       blocks: [
         { kind: 'paragraph', key: 'intro' },
-        { kind: 'list', items: ['hosting', 'ai', 'signIn'] },
+        { kind: 'list', items: ['hosting', 'ai', 'analytics', 'signIn'] },
         { kind: 'paragraph', key: 'transfers' },
       ],
     },
     {
       id: 'retention',
-      blocks: [{ kind: 'list', items: ['account', 'meepy', 'waitlist'] }],
+      blocks: [{ kind: 'list', items: ['account', 'meepy', 'waitlist', 'crashReports'] }],
     },
     {
       id: 'rights',
@@ -155,17 +157,26 @@ export const PRIVACY_DOCUMENT: LegalDocument = {
 }
 
 export const LEGAL_NOTICE_DOCUMENT: LegalDocument = {
-  summary: [],
+  summary: ['personal', 'free', 'contact', 'games'],
   sections: [
     {
       id: 'publisher',
       blocks: [
         { kind: 'paragraph', key: 'text' },
+        { kind: 'paragraph', key: 'director' },
         { kind: 'paragraph', key: 'contact' },
       ],
     },
-    { id: 'director', blocks: [{ kind: 'paragraph', key: 'text' }] },
     { id: 'hosting', blocks: [{ kind: 'paragraph', key: 'text' }] },
+    { id: 'distribution', blocks: [{ kind: 'paragraph', key: 'text' }] },
+    {
+      id: 'ip',
+      blocks: [
+        { kind: 'paragraph', key: 'brand' },
+        { kind: 'paragraph', key: 'games' },
+      ],
+    },
+    { id: 'credits', blocks: [{ kind: 'paragraph', key: 'text' }] },
     { id: 'data', blocks: [{ kind: 'paragraph', key: 'text' }] },
   ],
 }

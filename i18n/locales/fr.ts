@@ -459,6 +459,8 @@ export default {
           'Uniquement avec des prestataires qui nous aident à faire tourner Meepleo, et seulement pour ça :',
         hosting: 'Hébergement des données : {dataHost}, serveurs situés dans l’Union européenne.',
         ai: 'Assistant Meepy : {aiProvider}, qui traite tes questions sans les utiliser pour entraîner ses modèles.',
+        analytics:
+          'Mesure d’audience et rapports de plantage de l’appli : {analyticsProvider}.',
         signIn: 'Google, si tu te connectes avec ton compte Google.',
         transfers:
           'Si un prestataire est situé hors de l’Union européenne, le transfert est encadré par les clauses contractuelles types de la Commission européenne.',
@@ -470,6 +472,7 @@ export default {
         meepy: 'Tes questions à Meepy : {meepyRetentionMonths} mois, puis elles sont supprimées.',
         waitlist:
           'Ton e-mail de liste d’attente : jusqu’à l’annonce de la sortie, ou jusqu’à ta désinscription.',
+        crashReports: 'Les rapports de plantage : {crashReportRetentionDays} jours.',
       },
       rights: {
         title: 'Tes droits',
@@ -500,19 +503,37 @@ export default {
     seoDescription: 'Qui édite Meepleo et qui héberge ce site.',
     title: 'Mentions légales',
     lead: 'Les informations sur l’éditeur et l’hébergeur de ce site, prévues par la loi pour la confiance dans l’économie numérique (LCEN).',
+    summary: {
+      personal: 'Meepleo est édité par un particulier, à titre non commercial.',
+      free: 'L’appli est gratuite et sans publicité.',
+      contact: 'Une question ? Une adresse e-mail unique pour nous joindre.',
+      games: 'Les noms des jeux appartiennent à leurs éditeurs.',
+    },
     sections: {
       publisher: {
         title: 'Éditeur',
         text: 'Ce site et l’appli Meepleo sont édités par {publisher}, un particulier, à titre non professionnel. Comme le permet l’article 6 de la LCEN, ses coordonnées personnelles ont été communiquées à l’hébergeur.',
+        director: 'Directeur de la publication : {publisher}.',
         contact: 'Contact : {contactEmail}.',
       },
-      director: {
-        title: 'Directeur de la publication',
-        text: '{publisher}.',
-      },
       hosting: {
-        title: 'Hébergement',
+        title: 'Hébergeur',
         text: 'Ce site est hébergé par {siteHost}, Gordon House, Barrow Street, Dublin 4, Irlande.',
+      },
+      distribution: {
+        title: 'Distribution de l’appli',
+        text: 'L’application est distribuée sur l’App Store (Apple) et sur Google Play (Google), selon les conditions propres à chacune de ces plateformes.',
+      },
+      ip: {
+        title: 'Propriété intellectuelle',
+        brand:
+          'Le nom Meepleo, le logo, le personnage de Meepy, les illustrations et les textes du site sont la propriété de {publisher}. Toute reproduction sans autorisation est interdite.',
+        games:
+          'Les noms, visuels et règles des jeux de société cités appartiennent à leurs éditeurs et auteurs respectifs. Meepleo n’est affilié à aucun éditeur.',
+      },
+      credits: {
+        title: 'Crédits',
+        text: 'Polices Outfit, DM Sans et Atkinson Hyperlegible Next, sous licence SIL Open Font License.',
       },
       data: {
         title: 'Données personnelles',
