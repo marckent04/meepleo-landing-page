@@ -4,18 +4,17 @@ import { describe, expect, it } from 'vitest'
 import IndexPage from './index.vue'
 
 describe('landing page', () => {
-  it('renders the hero title and every anchored section', async () => {
+  it('renders the beta hero and every anchored section', async () => {
     const wrapper = await mountSuspended(IndexPage)
     // Locale files are precompiled by @nuxtjs/i18n in this environment, so compare against literals.
-    expect(wrapper.get('h1').text()).toMatch(/Moins de livret,|Less rulebook,/)
-    for (const id of ['download', 'how-it-works', 'game', 'meepy', 'dictation', 'tonight', 'collection', 'faq']) {
+    expect(wrapper.get('h1').text()).toMatch(/Sortez le jeu|Get that game/)
+    for (const id of ['problem', 'how-it-works', 'table', 'ai', 'beta', 'join', 'faq']) {
       expect(wrapper.find(`#${id}`).exists()).toBe(true)
     }
   })
 
-  it('hides pricing while the pricing flag is off', async () => {
+  it('offers the beta signup form in the hero and in the join band', async () => {
     const wrapper = await mountSuspended(IndexPage)
-    expect(wrapper.find('#pricing').exists()).toBe(false)
-    expect(wrapper.find('a[href="#pricing"]').exists()).toBe(false)
+    expect(wrapper.findAll('form')).toHaveLength(2)
   })
 })

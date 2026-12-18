@@ -49,6 +49,9 @@
   --color-lp-meepy: #fff1dc;
   --color-lp-badge: #111418;
   --color-lp-bezel: #121821;
+  /* Landing beta (Claude Design, pages "Landing-Beta-2-Web" / "Landing-Beta-2-Mobile") */
+  --color-lp-surface-2: #eee8df;
+  --color-lp-game: #f2c14e;
 
   --font-display: 'Outfit', system-ui, sans-serif;
   --font-sans: 'DM Sans', system-ui, sans-serif;
@@ -56,6 +59,7 @@
 
   --shadow-lp-card: 0 1px 2px rgba(27, 36, 51, 0.06), 0 8px 24px rgba(27, 36, 51, 0.07);
   --shadow-lp-phone: 0 30px 60px rgba(27, 36, 51, 0.25);
+  --shadow-lp-screen: 0 24px 60px rgba(27, 36, 51, 0.16);
 }
 
 html {
