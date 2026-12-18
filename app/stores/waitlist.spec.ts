@@ -19,11 +19,12 @@ describe('waitlist store', () => {
     registerEndpoint('/v1/waitlist', { method: 'POST', handler })
     const store = useWaitlistStore()
 
-    expect(await store.subscribe('ada@example.com')).toBe(true)
+    expect(await store.subscribe('ada@example.com', 'android')).toBe(true)
 
     expect(handler).toHaveBeenCalledTimes(1)
     expect(store.subscribed).toBe(true)
     expect(store.email).toBe('ada@example.com')
+    expect(store.platform).toBe('android')
     expect(store.submitting).toBe(false)
   })
 
@@ -34,7 +35,7 @@ describe('waitlist store', () => {
     })
     const store = useWaitlistStore()
 
-    expect(await store.subscribe('ada@example.com')).toBe(false)
+    expect(await store.subscribe('ada@example.com', 'ios')).toBe(false)
 
     expect(store.subscribed).toBe(false)
     expect(store.error).toEqual({ status: 429, code: 'TOO_MANY_REQUESTS', message: 'Slow down' })

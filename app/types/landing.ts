@@ -1,7 +1,2 @@
-/** Copy of a landing feature section for one breakpoint. */
-export interface FeatureCopy {
-  eyebrow: string
-  title: string
-  text: string
-  points: string[]
-}
+/** Phone a beta tester installs the app on (sent to the API as `platform`). */
+export type BetaPlatform = 'ios' | 'android'

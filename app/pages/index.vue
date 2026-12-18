@@ -1,6 +1,5 @@
 <script setup lang="ts">
 const { t } = useI18n()
-const { pricingEnabled } = usePricingEnabled()
 
 useSeoMeta({
   title: () => t('seo.title'),
@@ -9,12 +8,12 @@ useSeoMeta({
   ogDescription: () => t('seo.description'),
 })
 
-// The landing design uses Atkinson Hyperlegible Next for body text and Outfit 700 for headings.
+// The landing design uses Atkinson Hyperlegible Next for body text and Outfit for headings.
 useHead({
   link: [
     {
       rel: 'stylesheet',
-      href: 'https://fonts.googleapis.com/css2?family=Outfit:wght@700&family=Atkinson+Hyperlegible+Next:wght@400;500;600;700&display=swap',
+      href: 'https://fonts.googleapis.com/css2?family=Outfit:wght@600;700&family=Atkinson+Hyperlegible+Next:wght@400;500;600;700&display=swap',
     },
   ],
 })
@@ -25,10 +24,12 @@ useHead({
     <LandingHeader />
     <main>
       <LandingHero />
-      <LandingHowItWorks />
-      <LandingFeatures />
-      <LandingPricing v-if="pricingEnabled" />
-      <LandingDownload />
+      <LandingProblem />
+      <LandingMoments />
+      <LandingTable />
+      <LandingTrust />
+      <LandingBetaSteps />
+      <LandingJoin />
       <LandingFaq />
     </main>
     <LandingFooter />

@@ -1,8 +1,8 @@
 export default {
   seo: {
-    title: 'Meepleo · Less rulebook, more playing',
+    title: 'Meepleo · Join the beta',
     description:
-      'Meepleo explains the rules, answers questions with Meepy and keeps the score sheet. Everyone stays around the table.',
+      'Meepleo explains the rules, settles disputes and keeps score. Join the private beta on iPhone or Android before the January release.',
   },
   brand: {
     name: 'Meepleo',
@@ -11,236 +11,165 @@ export default {
   },
   nav: {
     label: 'Sections',
+    badge: 'Beta',
+    problem: 'The problem',
     howItWorks: 'How it works',
-    meepy: 'Meepy',
-    tonight: 'Tonight',
-    rules: 'Game rules',
-    pricing: 'Pricing',
+    table: 'At the table',
+    ai: 'What about AI?',
+    beta: 'The beta',
     faq: 'Questions',
-    download: 'Get the app',
-    downloadShort: 'Download',
-    notify: 'Get notified',
+    join: 'Join the beta',
+    joinShort: 'Join',
   },
-  stores: {
-    ios: {
-      label: 'Download on the',
-      name: 'App Store',
-      aria: 'Download on the App Store',
+  beta: {
+    form: {
+      label: 'Join the beta',
+      platformLabel: 'Your phone',
+      platforms: {
+        ios: 'iPhone',
+        android: 'Android',
+      },
+      emailLabel: 'Your e-mail address',
+      placeholder: "you{'@'}email.com",
+      submit: 'Join the beta',
+      submitting: 'Sending…',
+      error: 'Your signup could not be saved. Please try again in a moment.',
+      help: 'Free, and you can leave whenever you want. {android}: it is what opens access to the test.',
+      helpAndroid: 'On Android, give the address of your Google account',
+      thanks: {
+        title: 'Got it!',
+        ios: 'You will receive a TestFlight invitation at this address.',
+        android: 'We open the test to your Google account, then send you the install link.',
+      },
     },
-    android: {
-      label: 'Get it on',
-      name: 'Google Play',
-      aria: 'Get it on Google Play',
-    },
-    qr: {
-      alt: 'Download QR code',
-      title: 'On a computer?',
-      text: 'Scan this code with your phone to install the app.',
-    },
-  },
-  notify: {
-    formLabel: 'Get notified of the release',
-    label: 'Be the first to know when the app is out',
-    placeholder: "you{'@'}email.com",
-    submit: 'Notify me',
-    submitting: 'Sending…',
-    error: 'Your e-mail could not be saved. Please try again in a moment.',
-    help: 'Just one e-mail, on release day. Unsubscribe in one click.',
-    thanksTitle: 'Got it!',
-    thanksText: 'We’ll e-mail you as soon as Meepleo is available.',
   },
   hero: {
-    eyebrow: 'The app for board game nights',
-    eyebrowShort: 'The app for game nights',
-    titleLine1: 'Less rulebook,',
-    titleLine2: 'more playing.',
-    lead: 'Meepleo explains the rules, answers questions with Meepy and keeps the score sheet. Everyone stays around the table.',
-    leadShort: 'Rules explained simply, scores counted for you, and Meepy to settle any debate.',
+    eyebrow: 'Private beta · out in January',
+    title: 'Get that game off the back of the shelf.',
+    lead: 'The one nobody brings out because it means rereading twelve pages of rules. Meepleo explains them, settles disputes and keeps score. You just play.',
     perks: {
-      free: 'Free',
-      noAds: 'No ads',
-      noAccount: 'No account needed to start',
+      free: 'Free, no ads',
+      onePhone: 'One phone for the whole table',
+      voice: 'Nothing to type: say it, it’s written',
     },
-    perksShort: 'Free · no ads · no account needed to start',
+    screenAlt: 'Meepleo home screen: the game in progress, the next game night and recently played games',
     soon: 'Coming soon to iPhone and Android · free',
-    bubble: '“Yes, 2 breads are worth 1 apple.”',
-    rulesAlt: 'Meepleo Rules screen: the turn of 2 Apples 3 Breads, step by step',
-    gameAlt: 'Meepleo Game screen: the standings during round 4',
   },
-  howItWorks: {
-    eyebrow: 'How it works',
-    title: 'With you from the first turn to the last',
+  problem: {
+    eyebrow: 'The real problem',
+    title: 'We all know the scene.',
+    what: {
+      title: '“What should we play?”',
+      text: 'Ten boxes on the shelf. We pick the one we already know, because it’s 9 pm and nobody feels like learning something tonight.',
+    },
+    reread: {
+      title: '“Hang on, let me reread.”',
+      text: 'One player reads the rulebook under their breath for ten minutes. The other three pull out their phones. The evening hasn’t started.',
+    },
+    count: {
+      title: '“Who’s counting?”',
+      text: 'End of the game. A pen, a scrap of paper, and two recounts because someone used the wrong column.',
+    },
+    conclusion:
+      'These aren’t details. They decide which box gets opened — and which ones never come out.',
+  },
+  moments: {
     before: {
       eyebrow: 'Before',
-      title: 'Learn the game in 5 minutes',
-      text: 'The rules split into steps, filtered for your player count. Meepy can even read them out loud.',
-      alt: 'Rules screen: the turn, step by step',
+      title: 'The right game for tonight',
+      text: 'There are five of you, you have forty minutes, and one of you has never played. Filter on that instead of guessing. What you want is the right box, not the best-known one.',
+      alt: 'Game library filtered by player count and duration',
     },
-    during: {
-      eyebrow: 'During',
-      title: 'One screen for the whole game',
-      text: 'Scores, rules and Meepy together: nobody leaves the game to check a rule.',
-      alt: 'Game screen: the current standings',
+    start: {
+      eyebrow: 'At the start',
+      title: 'Rules explained, not copied',
+      text: 'Meepy takes the rulebook and retells it in the order you need it: setup, a turn, the end. In teacher mode, it reads while you show the components. And it answers the questions that always come up on the third turn.',
+      alt: 'Rules of a turn split into steps',
     },
-    after: {
-      eyebrow: 'After',
-      title: 'The standings, done for you',
-      text: 'Totals, podium and history: see who wins the most in your crew.',
-      alt: 'Crew screen: groups, next game night and recent games',
+    end: {
+      eyebrow: 'At the end',
+      title: 'Say the scores, they’re written',
+      text: '“Hugo 8, Zoé 5, Tom 3”: the sheet fills itself. Including the category scoring everyone dreads. Nobody hunts for a pen, and nobody counts twice.',
+      alt: 'Meepy listening to scores read out loud',
     },
   },
-  game: {
-    short: {
-      eyebrow: 'During the game',
-      title: 'One screen for the whole game',
-      text: 'Scores, filtered rules and Meepy together: you never leave the game.',
-      points: {
-        standings: 'Standings and progress toward the goal',
-        rules: 'The rules for your player count',
-        table: 'Table mode: phone down, scores large',
-      },
-    },
-    alt: 'Game screen: the standings and progress toward the goal',
+  table: {
+    eyebrow: 'The objection',
+    title: 'One phone, in the middle of the table.',
+    shared:
+      'One person uses it, the whole table benefits. It’s the opposite of an evening where everyone stares at their own screen.',
+    microphone:
+      'In table mode, you put a finger anywhere and talk. The microphone only opens while you press, and closes as soon as you let go. No wake word, no device listening to your evening.',
+    alt: 'Table mode: big scores and “Press anywhere and talk”',
   },
-  meepy: {
-    eyebrow: 'Meepy',
-    title: 'Your pocket referee, who never bluffs',
-    text: 'Ask your question out loud or type it. Meepy knows the game and how yours is going.',
+  trust: {
+    eyebrow: 'The awkward question',
+    title: 'What if Meepy gets it wrong?',
+    lead: 'It’s the right question to ask an app that explains rules. Here’s what we do so the answer isn’t “too bad”.',
     points: {
-      context: 'It answers for your situation: round, scores, players',
-      sources: 'It quotes the rule it uses',
-      honest: 'If the rulebook says nothing, it says so and suggests options',
+      sources:
+        'Every answer cites the rules step it comes from. You see what it relies on, and you can check in the box.',
+      report: 'A “Report” button on every rule and every answer. Two seconds, four reasons, it’s sent.',
+      shared:
+        'Each game is only prepared once. Your correction helps everyone who brings out the same box after you.',
     },
-    short: {
-      eyebrow: 'Meepy',
-      title: 'Your pocket referee',
-      text: 'It knows the game and how yours is going, and quotes the rule it uses.',
-      points: {
-        context: 'Answers for your situation',
-        honest: 'It tells you when the rulebook doesn’t decide',
-      },
-    },
-    alt: 'Meepy answers a rules question and quotes its source',
+    alt: 'Meepy’s answer during a game, with the cited rule and the Report button',
   },
-  dictation: {
-    eyebrow: 'Voice scoring',
-    title: 'Call out the scores, Meepy does the math',
-    text: 'No more hunting for a pencil or passing the phone around.',
-    points: {
-      voice: '“Hugo 6, Zoé 12” and it’s in, in any order',
-      asks: 'When it’s unsure (3 or 13?), it asks instead of guessing',
-      keyboard: 'The keyboard is still there if you’d rather type',
+  betaSteps: {
+    eyebrow: 'The beta',
+    title: 'How it works',
+    signup: {
+      title: 'You sign up',
+      text: 'On iPhone, a TestFlight invitation. On Android, your Google account address opens access to the closed test.',
     },
-    short: {
-      eyebrow: 'Voice scoring',
-      title: 'Call it out, Meepy counts',
-      text: '“Hugo 6, Zoé 12” and it’s in.',
-      points: {
-        asks: 'It asks when it’s unsure',
-        keyboard: 'The keyboard is still there',
-      },
+    play: {
+      title: 'You play a real game night',
+      text: 'Nothing to run through, no test script. Bring out your games as usual and let Meepleo keep score.',
     },
-    alt: 'Meepy listens to the scores called out for round 4',
+    feedback: {
+      title: 'You tell us what’s off',
+      text: 'A button in the app, or a reply to our e-mail. A wrong rule, an odd word: we want to hear it all.',
+    },
+    duration:
+      'The beta runs until the release in January. Spots in this first wave are limited: we’d rather have a few testers who really play.',
   },
-  tonight: {
-    eyebrow: 'What are we playing tonight?',
-    title: 'No more debating in front of the shelf',
-    text: 'Say who’s playing, the mood and the time: Meepy picks from your games and your friends’, with its reasons.',
-    points: {
-      players: 'Who’s playing, in one tap',
-      mood: 'Laugh, think, team up or bluff',
-      again: 'Played it yesterday? It suggests another',
-    },
-    short: {
-      eyebrow: 'Tonight',
-      title: 'What are we playing?',
-      text: 'Who’s playing, the mood, the time: Meepy suggests the best games.',
-      points: {
-        friends: 'From your games and your friends’',
-      },
-    },
-    alt: 'The games Meepy suggests for tonight',
-  },
-  collection: {
-    eyebrow: 'Your collection, your crew',
-    title: 'Your games and your players, in one place',
-    text: 'Scan your boxes to fill your library, create your groups and plan your game nights.',
-    points: {
-      games: 'Library, wishlist and favorites',
-      players: 'Player groups and game history',
-      nights: 'Game nights: date, place and a vote on the games',
-    },
-    alt: 'My games screen: the library',
-  },
-  pricing: {
-    eyebrow: 'Pricing',
-    title: 'Free to play, Premium to go further',
-    notifyCta: 'Get notified of the release',
-    free: {
-      name: 'Free',
-      price: '€0',
-      period: '',
-      text: 'Everything you need for a great game night.',
-      feature1: 'Library, wishlist and favorites',
-      feature2: 'Setup and rules for every game',
-      feature3: 'Score sheet and standings',
-      feature4: 'Players, groups and history',
-      feature5: 'Meepy: a limited number of questions per month',
-      cta: 'Download',
-    },
-    premium: {
-      name: 'Premium',
-      badge: 'Premium',
-      price: 'Coming soon',
-      period: '',
-      text: 'For tables that play often.',
-      feature1: 'Everything in Free',
-      feature2: 'Unlimited Meepy',
-      feature3: 'Voice score entry',
-      feature4: 'Advanced stats per player and per game',
-      cta: 'Try Premium',
-    },
+  join: {
+    title: 'We start this {weekend}.',
+    weekend: 'weekend',
+    text: 'Leave your e-mail: you get the install link, and the next box you bring out is the one you had never opened.',
   },
   faq: {
     eyebrow: 'Questions',
-    title: 'Questions we get asked',
-    titleShort: 'Questions',
-    release: {
-      question: 'When will the app be available?',
-      answer:
-        'Soon, on iPhone and Android. Leave your e-mail above: we’ll let you know on release day.',
-    },
+    title: 'What people ask us',
     free: {
       question: 'Is it really free?',
-      answer: 'Yes. Meepleo is free on iPhone and Android, with no ads.',
+      answer: 'Yes, during the beta and after. Meepleo is free on iPhone and Android, with no ads.',
     },
-    account: {
-      question: 'Do I need an account?',
+    expectations: {
+      question: 'What do you expect from me?',
       answer:
-        'No. You can read the rules and start a quick game right away. An account only keeps your library, your games and your crew.',
+        'One game night, played normally, and what you think afterwards. No test list to run through: real use is exactly what we’re missing.',
     },
-    missing: {
-      question: 'My game isn’t in the app?',
+    listening: {
+      question: 'Is the app always listening?',
       answer:
-        'Scan its box: if no one has asked for it yet, Meepy prepares its rules and score sheet in a few minutes, for you and every player after you.',
+        'No. The microphone only opens while you keep your finger pressed, and closes when you let go. There is no wake word, and nothing is recorded.',
     },
-    mistakes: {
-      question: 'Can Meepy get it wrong?',
+    google: {
+      question: 'Why my Google address on Android?',
       answer:
-        'Meepy always quotes the rule it uses. When the rulebook doesn’t decide, it says so and suggests options instead of making things up.',
+        'Google opens a closed test to a list of addresses. Without your Google Play account address, the install link won’t work on your phone.',
     },
-    everyone: {
-      question: 'Does everyone need the app?',
-      answer: 'No. One phone is enough for the whole table, and table mode shows the scores in large type.',
+    keep: {
+      question: 'Will I lose my games at release?',
+      answer:
+        'No. Your account and your games are kept: at release, you move to the public version without losing anything.',
     },
-  },
-  download: {
-    title: 'Ready for tonight?',
-    text: 'Download Meepleo for free and start your first game in a minute.',
-    textShort: 'Free on iPhone and Android.',
-    qr: 'Scan with your phone to install the app',
-    soonText:
-      'Meepleo is coming soon to iPhone and Android. Leave your e-mail: we’ll let you know on release day.',
+    addGames: {
+      question: 'Do I have to add my games one by one?',
+      answer:
+        'Scan the barcode on the box, or search for its name. If the game was already prepared for someone else, it’s ready right away.',
+    },
   },
   footer: {
     label: 'Legal links',
@@ -379,7 +308,7 @@ export default {
         technical: { label: 'Technical data', text: 'device model and app version.' },
         website: {
           label: 'On this website',
-          text: 'your e-mail if you sign up to be notified of the release.',
+          text: 'your e-mail and your phone type (iPhone or Android) if you sign up for the beta.',
         },
       },
       purposes: {
@@ -396,7 +325,7 @@ export default {
             basis: 'Performance of the service',
           },
           waitlist: {
-            purpose: 'Notifying you of the app’s release',
+            purpose: 'Inviting you to the beta and notifying you of the app’s release',
             basis: 'Your consent, which you can withdraw at any time',
           },
           improve: {
@@ -437,7 +366,7 @@ export default {
         account:
           'Your account and game data: as long as your account is active, then 30 days after it is deleted.',
         meepy: 'Your questions to Meepy: {meepyRetentionMonths} months, then they are deleted.',
-        waitlist: 'Your waitlist e-mail: until the release is announced, or until you unsubscribe.',
+        waitlist: 'Your beta signup: until the release is announced, or until you unsubscribe.',
         crashReports: 'Crash reports: {crashReportRetentionDays} days.',
       },
       rights: {
