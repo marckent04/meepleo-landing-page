@@ -1,8 +1,10 @@
 export default {
   seo: {
     title: 'Meepleo · Join the beta',
-    description:
-      'Meepleo explains the rules, settles disputes and keeps score. Join the private beta on iPhone or Android before the January release.',
+    description: 'Rules in 2 minutes, an answer to every question, scoring without the math. Free, no account needed.',
+    shareTitle: 'Meepleo · Open the box. Play.',
+    imageAlt:
+      'Meepleo: open the box, play. Rules in 2 minutes, an answer to every question, scoring without the math.',
   },
   brand: {
     name: 'Meepleo',
@@ -45,8 +47,8 @@ export default {
   },
   hero: {
     eyebrow: 'Private beta · out in January',
-    title: 'Get that game off the back of the shelf.',
-    lead: 'The one nobody brings out because it means rereading twelve pages of rules. Meepleo explains them, settles disputes and keeps score. You just play.',
+    title: 'Open the box. Play.',
+    lead: 'Meepleo explains the rules in 2 minutes, answers questions during the game and adds up the points at the end. You just play.',
     perks: {
       free: 'Free, even offline',
       onePhone: 'One phone for the whole table',
@@ -58,13 +60,13 @@ export default {
   problem: {
     eyebrow: 'The real problem',
     title: 'We all know the scene.',
-    what: {
-      title: '“What should we play?”',
-      text: 'Ten boxes on the shelf. We pick the one we already know, because it’s 9 pm and nobody feels like learning something tonight.',
-    },
     reread: {
       title: '“Hang on, let me reread.”',
       text: 'One player reads the rulebook under their breath for ten minutes. The other three pull out their phones. The evening hasn’t started.',
+    },
+    dispute: {
+      title: '“No, that’s not how it works.”',
+      text: 'Third turn. Two players, two readings of the same rule, and the rulebook passed from hand to hand. The game is on hold.',
     },
     count: {
       title: '“Who’s counting?”',
@@ -76,20 +78,20 @@ export default {
   moments: {
     before: {
       eyebrow: 'Before',
-      title: 'The right game for tonight',
-      text: 'There are five of you, you have forty minutes, and one of you has never played. Filter on that instead of guessing. What you want is the right box, not the best-known one.',
-      alt: 'Game library filtered by player count and duration',
-    },
-    start: {
-      eyebrow: 'At the start',
-      title: 'Rules explained, not copied',
-      text: 'Meepy takes the rulebook and retells it in the order you need it: setup, a turn, the end. In teacher mode, it reads while you show the components. And it answers the questions that always come up on the third turn.',
+      title: 'Rules in 2 minutes',
+      text: 'Meepleo takes the rulebook and retells it in the order you need it: setup, a turn, the end. Only what applies to your player count. In teacher mode, it reads while you show the components.',
       alt: 'Rules of a turn split into steps',
+    },
+    during: {
+      eyebrow: 'During',
+      title: 'One question, one answer',
+      text: '“What happens when the orchard is empty?” Ask Meepy, out loud or by typing. It answers in one sentence and cites the step of the rules it comes from. Dispute settled, the game goes on.',
+      alt: 'Meepy answering a question about the game and citing the rule it used',
     },
     end: {
       eyebrow: 'At the end',
-      title: 'Say the scores, they’re written',
-      text: '“Hugo 8, Zoé 5, Tom 3”: the sheet fills itself. Including the category scoring everyone dreads. Nobody hunts for a pen, and nobody counts twice.',
+      title: 'Scoring without the math',
+      text: 'Say “Hugo 8, Zoé 5, Tom 3”: the sheet fills itself and adds up the total. Including the category scoring everyone dreads. Nobody hunts for a pen, and nobody counts twice.',
       alt: 'Meepy listening to scores read out loud',
     },
   },

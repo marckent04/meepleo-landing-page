@@ -1,7 +1,7 @@
 <script setup lang="ts">
 const { t } = useI18n()
 
-const SCENES = ['what', 'reread', 'count'] as const
+const SCENES = ['reread', 'dispute', 'count'] as const
 
 const scenes = computed(() =>
   SCENES.map((key) => ({ key, title: t(`problem.${key}.title`), text: t(`problem.${key}.text`) })),

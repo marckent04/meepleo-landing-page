@@ -7,7 +7,7 @@ describe('landing page', () => {
   it('renders the beta hero and every anchored section', async () => {
     const wrapper = await mountSuspended(IndexPage)
     // Locale files are precompiled by @nuxtjs/i18n in this environment, so compare against literals.
-    expect(wrapper.get('h1').text()).toMatch(/Sortez le jeu|Get that game/)
+    expect(wrapper.get('h1').text()).toMatch(/Ouvrez la boîte|Open the box/)
     for (const id of ['problem', 'how-it-works', 'table', 'ai', 'beta', 'pricing', 'join', 'faq']) {
       expect(wrapper.find(`#${id}`).exists()).toBe(true)
     }

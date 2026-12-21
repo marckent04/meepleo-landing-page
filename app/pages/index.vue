@@ -1,11 +1,24 @@
 <script setup lang="ts">
-const { t } = useI18n()
+const { t, locale } = useI18n()
+
+const ogLocale = computed(() => (locale.value === 'en' ? OG_LOCALES.en : OG_LOCALES.fr))
+const shareImage = computed(() => `${SITE_URL}/partage-${locale.value === 'en' ? 'en' : 'fr'}.png`)
 
 useSeoMeta({
   title: () => t('seo.title'),
   description: () => t('seo.description'),
-  ogTitle: () => t('seo.title'),
+  ogType: 'website',
+  ogUrl: () => `${SITE_URL}/${locale.value}`,
+  ogSiteName: () => t('brand.name'),
+  ogLocale: ogLocale,
+  ogTitle: () => t('seo.shareTitle'),
   ogDescription: () => t('seo.description'),
+  ogImage: shareImage,
+  ogImageWidth: 1200,
+  ogImageHeight: 630,
+  ogImageAlt: () => t('seo.imageAlt'),
+  twitterCard: 'summary_large_image',
+  twitterImage: shareImage,
 })
 
 // The landing design uses Atkinson Hyperlegible Next for body text and Outfit for headings.

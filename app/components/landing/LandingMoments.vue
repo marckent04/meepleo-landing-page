@@ -3,8 +3,8 @@ const { t } = useI18n()
 
 // Screens alternate sides on desktop: right, left, right.
 const MOMENTS = [
-  { key: 'before', image: '/screens/beta/games.webp', crop: 'top', imageFirst: false },
-  { key: 'start', image: '/screens/beta/rules.webp', crop: 'top', imageFirst: true },
+  { key: 'before', image: '/screens/beta/rules.webp', crop: 'top', imageFirst: false },
+  { key: 'during', image: '/screens/beta/meepy-answer.webp', crop: 'top', imageFirst: true },
   { key: 'end', image: '/screens/beta/dictation.webp', crop: 'bottom', imageFirst: false },
 ] as const
 

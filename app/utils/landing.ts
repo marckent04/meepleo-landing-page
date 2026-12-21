@@ -8,3 +8,9 @@ export const BETA_PLATFORMS: readonly BetaPlatform[] = ['ios', 'android']
 
 // TODO: replace with the real App Store / Play Store URLs once the apps are published.
 export const STORE_LINKS = { ios: '#', android: '#' } as const
+
+/** Public origin of the site, used for absolute URLs in social sharing tags (they must be absolute). */
+export const SITE_URL = 'https://meepleo.app'
+
+/** Open Graph locale for each site locale. */
+export const OG_LOCALES = { fr: 'fr_FR', en: 'en_US' } as const

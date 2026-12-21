@@ -2,7 +2,10 @@ export default {
   seo: {
     title: 'Meepleo · Rejoindre la bêta',
     description:
-      'Meepleo explique les règles, tranche les litiges et compte les points. Rejoins la bêta privée sur iPhone ou Android avant la sortie en janvier.',
+      'Les règles en 2 minutes, une réponse à chaque question, les points sans calcul. Gratuit, sans compte.',
+    shareTitle: 'Meepleo · Ouvrez la boîte, jouez.',
+    imageAlt:
+      'Meepleo : ouvrez la boîte, jouez. Les règles en 2 minutes, une réponse à chaque question, les points sans calcul.',
   },
   brand: {
     name: 'Meepleo',
@@ -45,8 +48,8 @@ export default {
   },
   hero: {
     eyebrow: 'Bêta privée · sortie en janvier',
-    title: 'Sortez le jeu du fond de l’étagère.',
-    lead: 'Celui que personne ne ressort parce qu’il faudrait relire douze pages de règles. Meepleo les explique, tranche les litiges et compte les points. Vous, vous jouez.',
+    title: 'Ouvrez la boîte, jouez.',
+    lead: 'Meepleo explique les règles en 2 minutes, répond aux questions pendant la partie et compte les points à la fin. Vous, vous jouez.',
     perks: {
       free: 'Gratuit, même sans réseau',
       onePhone: 'Un seul téléphone pour toute la table',
@@ -58,13 +61,13 @@ export default {
   problem: {
     eyebrow: 'Le vrai problème',
     title: 'On connaît la scène.',
-    what: {
-      title: '« On joue à quoi ? »',
-      text: 'Dix boîtes sur l’étagère. On reprend celle qu’on connaît déjà, parce qu’il est 21 h et que personne n’a envie d’apprendre quelque chose ce soir.',
-    },
     reread: {
       title: '« Attends, je relis. »',
       text: 'Un joueur lit le livret à voix basse pendant dix minutes. Les trois autres sortent leur téléphone. La soirée n’a pas commencé.',
+    },
+    dispute: {
+      title: '« Non, ça marche pas comme ça. »',
+      text: 'Troisième tour. Deux joueurs, deux lectures de la même règle, et le livret qui passe de main en main. La partie est en pause.',
     },
     count: {
       title: '« Qui compte ? »',
@@ -76,20 +79,20 @@ export default {
   moments: {
     before: {
       eyebrow: 'Avant',
-      title: 'Le bon jeu pour ce soir',
-      text: 'Vous êtes cinq, vous avez quarante minutes, et l’un de vous n’a jamais joué. Filtrez là-dessus au lieu de parier. Ce que vous cherchez, c’est la bonne boîte, pas la plus connue.',
-      alt: 'Ludothèque filtrée par nombre de joueurs et par durée',
-    },
-    start: {
-      eyebrow: 'Au début',
-      title: 'Les règles expliquées, pas recopiées',
-      text: 'Meepy reprend le livret et le redit dans l’ordre où on en a besoin : la mise en place, un tour, la fin. En mode professeur, il lit pendant que vous montrez le matériel. Et il répond aux questions qui arrivent toujours au troisième tour.',
+      title: 'Les règles en 2 minutes',
+      text: 'Meepleo reprend le livret et le redit dans l’ordre où on en a besoin : la mise en place, un tour, la fin. Seulement ce qui vaut pour votre nombre de joueurs. En mode professeur, il lit pendant que vous montrez le matériel.',
       alt: 'Règles d’un tour de jeu découpées en étapes',
+    },
+    during: {
+      eyebrow: 'Pendant',
+      title: 'Une question, une réponse',
+      text: '« Que se passe-t-il quand le verger est vide ? » Demandez à Meepy, à voix haute ou au clavier. Il répond en une phrase et cite l’étape des règles d’où elle vient. Le litige est clos, la partie reprend.',
+      alt: 'Meepy répond à une question sur la partie et cite la règle utilisée',
     },
     end: {
       eyebrow: 'À la fin',
-      title: 'Dites les scores, c’est écrit',
-      text: '« Hugo 8, Zoé 5, Tom 3 » : la feuille se remplit. Y compris les décomptes par catégories, ceux qu’on redoute. Personne ne cherche un stylo, et personne ne recompte deux fois.',
+      title: 'Les points sans calcul',
+      text: 'Dites « Hugo 8, Zoé 5, Tom 3 » : la feuille se remplit et fait le total. Y compris les décomptes par catégories, ceux qu’on redoute. Personne ne cherche un stylo, et personne ne recompte deux fois.',
       alt: 'Meepy écoute les scores dictés à voix haute',
     },
   },
