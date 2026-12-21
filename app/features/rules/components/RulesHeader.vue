@@ -6,7 +6,6 @@ const { storesEnabled } = useStoresEnabled()
 const homePath = computed(() => localePath('/'))
 const rulesPath = computed(() => localePath('/rules'))
 const downloadPath = computed(() => `${homePath.value}#download`)
-const ctaLabel = computed(() => (storesEnabled.value ? t('rules.nav.download') : t('rules.nav.notify')))
 </script>
 
 <template>
@@ -25,10 +24,11 @@ const ctaLabel = computed(() => (storesEnabled.value ? t('rules.nav.download') :
           {{ t('rules.nav.app') }}
         </NuxtLink>
         <NuxtLink
+          v-if="storesEnabled"
           :to="downloadPath"
           class="bg-lp-primary hidden h-10.5 items-center rounded-full px-4.5 text-[15px] font-semibold text-white no-underline lg:flex"
         >
-          {{ ctaLabel }}
+          {{ t('rules.nav.download') }}
         </NuxtLink>
       </nav>
     </div>

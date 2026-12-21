@@ -1,7 +1,7 @@
 import type { BetaPlatform } from '~/types/landing'
 
 /** In-page anchors linked from the header navigation, in display order. */
-export const LANDING_NAV = ['problem', 'how-it-works', 'table', 'ai', 'beta', 'faq'] as const
+export const LANDING_NAV = ['how-it-works', 'table', 'ai', 'beta', 'pricing'] as const
 
 /** Platforms offered by the beta signup form, in display order. */
 export const BETA_PLATFORMS: readonly BetaPlatform[] = ['ios', 'android']

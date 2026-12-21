@@ -6,7 +6,7 @@ const { t } = useI18n()
 const localePath = useLocalePath()
 
 const homePath = computed(() => localePath('/'))
-const downloadPath = computed(() => `${homePath.value}#download`)
+const joinPath = computed(() => `${homePath.value}#join`)
 
 useSeoMeta({
   title: () => t('rules.index.seoTitle'),
@@ -47,7 +47,7 @@ useSeoMeta({
 
         <p class="m-0 text-[15px] text-lp-ink-2 lg:text-base">
           {{ t('rules.index.missing') }}
-          <NuxtLink :to="downloadPath" class="font-semibold">{{ t('rules.index.missingLink') }}</NuxtLink
+          <NuxtLink :to="joinPath" class="font-semibold">{{ t('rules.index.missingLink') }}</NuxtLink
           >{{ t('rules.index.missingEnd') }}
         </p>
       </div>

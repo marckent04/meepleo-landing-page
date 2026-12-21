@@ -4,10 +4,17 @@ import { describe, expect, it } from 'vitest'
 import LandingHeader from './LandingHeader.vue'
 
 describe('LandingHeader', () => {
-  it('links every section of the page from the navigation', async () => {
+  it('links the page sections and the game rules from the navigation', async () => {
     const wrapper = await mountSuspended(LandingHeader)
     const hrefs = wrapper.findAll('nav a').map((a) => a.attributes('href'))
-    expect(hrefs).toEqual(['#problem', '#how-it-works', '#table', '#ai', '#beta', '#faq'])
+    expect(hrefs).toEqual([
+      '#how-it-works',
+      '#table',
+      '#ai',
+      '#beta',
+      '#pricing',
+      expect.stringMatching(/^\/(fr|en)\/rules$/),
+    ])
   })
 
   it('shows the beta badge and points the call to action at the join section', async () => {

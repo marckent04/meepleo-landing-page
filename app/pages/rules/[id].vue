@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { storeToRefs } from 'pinia'
 import InvitationMessage from '~/features/invitation/components/InvitationMessage.vue'
-import RulesAppPromo from '~/features/rules/components/RulesAppPromo.vue'
 import RulesAskCard from '~/features/rules/components/RulesAskCard.vue'
 import RulesGameHero from '~/features/rules/components/RulesGameHero.vue'
 import RulesHeader from '~/features/rules/components/RulesHeader.vue'
@@ -77,9 +76,8 @@ onBeforeUnmount(() => {
       <main class="px-5 pt-5 pb-12 lg:px-12 lg:pt-10 lg:pb-20">
         <div class="mx-auto flex max-w-[1240px] flex-col gap-5 lg:flex-row lg:items-start lg:gap-14">
           <RulesPreparing :pending="pending" class="min-w-0 flex-1" />
-          <aside class="flex flex-col gap-4 lg:w-80 lg:shrink-0">
-            <RulesAskCard :available="false" class="hidden lg:flex" />
-            <RulesAppPromo :title="t('rules.promo.pendingTitle')" :text="t('rules.promo.pendingText')" />
+          <aside class="hidden w-80 shrink-0 lg:block">
+            <RulesAskCard :available="false" />
           </aside>
         </div>
       </main>

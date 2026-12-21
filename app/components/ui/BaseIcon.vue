@@ -15,6 +15,7 @@ export type IconName =
   | 'eyeOff'
   | 'smartphone'
   | 'play'
+  | 'arrowRight'
 
 interface Props {
   name: IconName
@@ -46,6 +47,7 @@ const PATHS: Record<IconName, string[]> = {
   ],
   smartphone: ['M9 2.5h6a2.5 2.5 0 0 1 2.5 2.5v14a2.5 2.5 0 0 1-2.5 2.5H9A2.5 2.5 0 0 1 6.5 19V5A2.5 2.5 0 0 1 9 2.5z', 'M10.5 18.5h3'],
   play: ['M5 3.5v17l15-8.5z'],
+  arrowRight: ['M5 12h14M13 6l6 6-6 6'],
 }
 
 const paths = computed(() => PATHS[name])

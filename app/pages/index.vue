@@ -29,6 +29,7 @@ useHead({
       <LandingTable />
       <LandingTrust />
       <LandingBetaSteps />
+      <LandingPricing />
       <LandingJoin />
       <LandingFaq />
     </main>

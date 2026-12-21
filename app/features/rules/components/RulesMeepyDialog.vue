@@ -20,7 +20,7 @@ const thread = useTemplateRef<HTMLElement>('thread')
 
 const quotaReached = computed(() => remainingToday.value === 0)
 const canSend = computed(() => question.value.trim() !== '' && !askingQuestion.value && !quotaReached.value)
-const downloadPath = computed(() => `${localePath('/')}#download`)
+const joinPath = computed(() => `${localePath('/')}#join`)
 const remainingLabel = computed(() =>
   remainingToday.value === null ? null : t('rules.meepy.remaining', { n: remainingToday.value }, remainingToday.value),
 )
@@ -137,7 +137,7 @@ async function send() {
         </label>
         <p class="text-lp-ink-2 m-0 text-center text-[13.5px]">
           <template v-if="remainingLabel">{{ remainingLabel }} · </template>
-          <NuxtLink :to="downloadPath" class="font-semibold">{{ t('rules.meepy.unlimited') }}</NuxtLink>
+          <NuxtLink :to="joinPath" class="font-semibold">{{ t('rules.meepy.unlimited') }}</NuxtLink>
         </p>
       </form>
     </section>

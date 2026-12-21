@@ -8,7 +8,7 @@ describe('landing page', () => {
     const wrapper = await mountSuspended(IndexPage)
     // Locale files are precompiled by @nuxtjs/i18n in this environment, so compare against literals.
     expect(wrapper.get('h1').text()).toMatch(/Sortez le jeu|Get that game/)
-    for (const id of ['problem', 'how-it-works', 'table', 'ai', 'beta', 'join', 'faq']) {
+    for (const id of ['problem', 'how-it-works', 'table', 'ai', 'beta', 'pricing', 'join', 'faq']) {
       expect(wrapper.find(`#${id}`).exists()).toBe(true)
     }
   })

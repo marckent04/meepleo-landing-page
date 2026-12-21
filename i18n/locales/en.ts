@@ -12,12 +12,12 @@ export default {
   nav: {
     label: 'Sections',
     badge: 'Beta',
-    problem: 'The problem',
     howItWorks: 'How it works',
     table: 'At the table',
     ai: 'What about AI?',
     beta: 'The beta',
-    faq: 'Questions',
+    pricing: 'Pricing',
+    rules: 'Game rules',
     join: 'Join the beta',
     joinShort: 'Join',
   },
@@ -48,7 +48,7 @@ export default {
     title: 'Get that game off the back of the shelf.',
     lead: 'The one nobody brings out because it means rereading twelve pages of rules. Meepleo explains them, settles disputes and keeps score. You just play.',
     perks: {
-      free: 'Free, no ads',
+      free: 'Free, even offline',
       onePhone: 'One phone for the whole table',
       voice: 'Nothing to type: say it, it’s written',
     },
@@ -133,6 +133,41 @@ export default {
     duration:
       'The beta runs until the release in January. Spots in this first wave are limited: we’d rather have a few testers who really play.',
   },
+  pricing: {
+    eyebrow: 'Pricing',
+    title: 'Everything is free. Only Meepy has a limit.',
+    lead: 'Rules, scores, table mode, statistics: you pay for none of it. Meepy, the AI assistant, costs us money with every question, so it has a free quota, and Meepleo+ lifts it.',
+    betaOffer: 'During the beta, Meepy has no limit: Meepleo+ is on us.',
+    free: {
+      badge: 'For everyone',
+      name: 'Free',
+      price: '€0',
+      note: 'forever',
+      features: {
+        rules: 'All the rules, the score sheet and table mode',
+        stats: 'Statistics, history and your players',
+        meepy: 'Meepy: 20 questions a day',
+        games: 'The games you add, prepared for free',
+      },
+      cta: 'Read some rules now',
+      footnote: 'Right here, nothing to install.',
+    },
+    plus: {
+      badge: 'Free during the beta',
+      name: 'Meepleo+',
+      price: '€19.99',
+      period: 'per year',
+      note: 'or €2.99 per month, after the release',
+      features: {
+        everything: 'Everything in the free plan',
+        meepy: 'Unlimited Meepy',
+        noAds: 'No ads',
+        support: 'You support the app and its next games',
+      },
+      cta: 'Join the beta',
+      footnote: 'Nothing to pay during the beta.',
+    },
+  },
   join: {
     title: 'We start this {weekend}.',
     weekend: 'weekend',
@@ -143,7 +178,8 @@ export default {
     title: 'What people ask us',
     free: {
       question: 'Is it really free?',
-      answer: 'Yes, during the beta and after. Meepleo is free on iPhone and Android, with no ads.',
+      answer:
+        'During the beta, yes, with no limits and no ads: Meepleo+ is on us. After the release, the whole app stays free; only Meepy has a limit (20 questions a day), and the free version may show ads, never during a game. Meepleo+ removes both for €19.99 per year or €2.99 per month.',
     },
     expectations: {
       question: 'What do you expect from me?',
@@ -551,7 +587,6 @@ export default {
       rules: 'Game rules',
       app: 'The app',
       download: 'Download the app',
-      notify: 'Get notified',
     },
     index: {
       seoTitle: 'Board game rules, explained simply · Meepleo',
@@ -679,8 +714,6 @@ export default {
       text: 'Score sheets, voice dictation and your game collection, in the free app.',
       mobileTitle: 'Meepy answers your questions',
       mobileText: 'In the app, Meepy answers from the rulebook. It also keeps score during the game.',
-      pendingTitle: 'Get notified when it’s ready',
-      pendingText: 'In the app, Meepy sends you a notification as soon as the rules are ready.',
       iosLine: 'Download on the',
       ios: 'App Store',
       androidLine: 'Get it on',
