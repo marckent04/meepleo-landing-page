@@ -40,7 +40,8 @@ export default {
       helpAndroid: 'On Android, give the address of your Google account',
       thanks: {
         title: 'Got it!',
-        ios: 'You will receive a TestFlight invitation at this address.',
+        ios: 'You’re in. Get TestFlight from the App Store, then open this link on your iPhone.',
+        install: 'Install with TestFlight',
         android: 'We open the test to your Google account, then send you the install link.',
       },
     },
@@ -122,7 +123,7 @@ export default {
     title: 'How it works',
     signup: {
       title: 'You sign up',
-      text: 'On iPhone, a TestFlight invitation. On Android, your Google account address opens access to the closed test.',
+      text: 'On iPhone, you get the TestFlight install link right away. On Android, your Google account address opens access to the closed test.',
     },
     play: {
       title: 'You play a real game night',

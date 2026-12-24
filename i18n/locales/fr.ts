@@ -41,7 +41,8 @@ export default {
       helpAndroid: 'Sur Android, donne l’adresse de ton compte Google',
       thanks: {
         title: 'C’est noté !',
-        ios: 'Tu vas recevoir une invitation TestFlight à cette adresse.',
+        ios: 'Ton accès est ouvert. Installe TestFlight depuis l’App Store, puis ouvre ce lien sur ton iPhone.',
+        install: 'Installer avec TestFlight',
         android: 'On ouvre le test à ton compte Google, puis on t’envoie le lien d’installation.',
       },
     },
@@ -123,7 +124,7 @@ export default {
     title: 'Comment ça se passe',
     signup: {
       title: 'Tu t’inscris',
-      text: 'Sur iPhone, une invitation TestFlight. Sur Android, c’est l’adresse de ton compte Google qui ouvre l’accès au test fermé.',
+      text: 'Sur iPhone, tu as tout de suite le lien d’installation TestFlight. Sur Android, c’est l’adresse de ton compte Google qui ouvre l’accès au test fermé.',
     },
     play: {
       title: 'Tu joues une vraie soirée',

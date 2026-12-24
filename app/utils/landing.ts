@@ -6,6 +6,9 @@ export const LANDING_NAV = ['how-it-works', 'table', 'ai', 'beta', 'pricing'] as
 /** Platforms offered by the beta signup form, in display order. */
 export const BETA_PLATFORMS: readonly BetaPlatform[] = ['ios', 'android']
 
+/** Public TestFlight link of the iOS beta, given right after the signup. */
+export const TESTFLIGHT_URL = 'https://testflight.apple.com/join/aMgYxhWU'
+
 // TODO: replace with the real App Store / Play Store URLs once the apps are published.
 export const STORE_LINKS = { ios: '#', android: '#' } as const
 

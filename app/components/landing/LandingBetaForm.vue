@@ -24,6 +24,8 @@ const platforms = computed(() =>
 const submitLabel = computed(() => (submitting.value ? t('beta.form.submitting') : t('beta.form.submit')))
 const errorMessage = computed(() => (error.value ? (error.value.message ?? t('beta.form.error')) : null))
 const thanksText = computed(() => t(`beta.form.thanks.${subscribedPlatform.value ?? platform.value}`))
+// The iOS beta is open to anyone with the link; Android testers must first be added to the closed test.
+const canInstall = computed(() => subscribedPlatform.value === 'ios')
 
 function pillClass(value: BetaPlatform) {
   const selected = platform.value === value
@@ -45,16 +47,21 @@ onMounted(() => {
 </script>
 
 <template>
-  <div
-    v-if="subscribed"
-    role="status"
-    class="bg-lp-success-tint flex w-full items-center gap-3 rounded-[20px] px-4.5 py-3.5 lg:max-w-140"
-  >
-    <UiBaseIcon name="check" :size="22" :stroke-width="2.6" class="text-lp-success shrink-0" />
-    <span class="flex flex-col gap-0.5">
-      <span class="text-lp-success text-base font-semibold">{{ t('beta.form.thanks.title') }}</span>
-      <span class="text-lp-ink text-sm">{{ thanksText }}</span>
-    </span>
+  <div v-if="subscribed" class="bg-lp-success-tint flex w-full flex-col gap-3.5 rounded-[20px] px-4.5 py-3.5 lg:max-w-140">
+    <div role="status" class="flex items-center gap-3">
+      <UiBaseIcon name="check" :size="22" :stroke-width="2.6" class="text-lp-success shrink-0" />
+      <span class="flex flex-col gap-0.5">
+        <span class="text-lp-success text-base font-semibold">{{ t('beta.form.thanks.title') }}</span>
+        <span class="text-lp-ink text-sm">{{ thanksText }}</span>
+      </span>
+    </div>
+    <a
+      v-if="canInstall"
+      :href="TESTFLIGHT_URL"
+      class="font-display bg-lp-primary flex h-13 items-center justify-center rounded-2xl px-6.5 text-[17px] font-semibold text-white no-underline transition-opacity hover:opacity-90"
+    >
+      {{ t('beta.form.thanks.install') }}
+    </a>
   </div>
 
   <form v-else :aria-label="t('beta.form.label')" class="flex w-full flex-col gap-3.5 lg:max-w-140" @submit.prevent="onSubmit">

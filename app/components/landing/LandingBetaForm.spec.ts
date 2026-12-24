@@ -28,6 +28,24 @@ describe('LandingBetaForm', () => {
     expect(handler).toHaveBeenCalledTimes(1)
     expect(wrapper.find('form').exists()).toBe(false)
     expect(wrapper.get('[role="status"]').text()).toMatch(/compte Google|Google account/)
+    expect(wrapper.find('a').exists()).toBe(false)
+  })
+
+  it('gives the TestFlight link right after an iPhone signup', async () => {
+    registerEndpoint('/v1/waitlist', {
+      method: 'POST',
+      handler: () => new Response(null, { status: 204 }),
+    })
+    const wrapper = await mountSuspended(LandingBetaForm, {
+      global: { plugins: [createPinia()] },
+    })
+
+    await wrapper.get('input[type="radio"][value="ios"]').setValue()
+    await wrapper.get('input[type="email"]').setValue('ada@example.com')
+    await wrapper.get('form').trigger('submit')
+    await flushPromises()
+
+    expect(wrapper.get('a').attributes('href')).toBe('https://testflight.apple.com/join/aMgYxhWU')
   })
 
   it('keeps the form and shows an error when the API fails', async () => {
