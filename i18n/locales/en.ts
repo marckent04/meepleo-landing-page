@@ -810,9 +810,13 @@ export default {
     seoTitle: 'Friend invitation · Meepleo',
     opening: 'Opening the invitation…',
     title: 'You’re invited to be friends on Meepleo',
-    text: 'Open this link in the Meepleo app to accept: you’ll see the games you played together and each other’s collections.',
+    text: 'Open this link in the Meepleo app to accept: you’ll see each other’s collections.',
     codeLabel: 'Friend code:',
     noApp: 'Don’t have the app yet? Install it for free, then open this link again.',
+    beta: {
+      text: 'Don’t have the app yet? It’s in beta: sign up, install it, then open this link again.',
+      action: 'Join the beta',
+    },
     invalid: {
       title: 'This friend link doesn’t work',
       text: 'Check the link you received, or ask your friend to send it again.',

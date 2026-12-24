@@ -818,9 +818,13 @@ export default {
     seoTitle: 'Invitation à devenir amis · Meepleo',
     opening: 'Ouverture de l’invitation…',
     title: 'On t’invite à devenir amis sur Meepleo',
-    text: 'Ouvre ce lien dans l’appli Meepleo pour accepter : vous verrez vos parties jouées ensemble et vos ludothèques.',
+    text: 'Ouvre ce lien dans l’appli Meepleo pour accepter : vous verrez vos ludothèques.',
     codeLabel: 'Code ami :',
     noApp: 'Pas encore l’appli ? Installe-la gratuitement, puis rouvre ce lien.',
+    beta: {
+      text: 'Pas encore l’appli ? Elle est en bêta : inscris-toi, installe-la, puis rouvre ce lien.',
+      action: 'M’inscrire à la bêta',
+    },
     invalid: {
       title: 'Ce lien ami ne fonctionne pas',
       text: 'Vérifie le lien reçu, ou demande à ton ami de te le renvoyer.',

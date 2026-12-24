@@ -4,12 +4,15 @@ import InvitationHeader from '~/features/invitation/components/InvitationHeader.
 const route = useRoute()
 const { t } = useI18n()
 const localePath = useLocalePath()
+const { storesEnabled } = useStoresEnabled()
 
 const code = computed(() => String(route.params.code))
 const valid = computed(() => isFriendCode(code.value))
 // The shared link the app claims, opened as is.
 const sharedPath = computed(() => `/ami/${encodeURIComponent(code.value)}`)
 const homePath = computed(() => localePath('/'))
+// During the beta the app is not on the stores: sign up on the home page.
+const betaPath = computed(() => ({ path: homePath.value, hash: '#beta' }))
 
 useSeoMeta({
   title: () => t('friendInvite.seoTitle'),
@@ -36,8 +39,15 @@ useSeoMeta({
           </p>
           <AppLinkOpen :path="sharedPath" />
           <div class="bg-lp-meepy flex flex-col gap-3 rounded-[22px] p-5">
-            <p class="text-lp-ink-2 m-0 text-[15.5px] leading-normal">{{ t('friendInvite.noApp') }}</p>
-            <AppLinkStores />
+            <p class="text-lp-ink-2 m-0 text-[15.5px] leading-normal">{{ t(storesEnabled ? 'friendInvite.noApp' : 'friendInvite.beta.text') }}</p>
+            <AppLinkStores v-if="storesEnabled" />
+            <NuxtLink
+              v-else
+              :to="betaPath"
+              class="bg-lp-primary flex h-13 items-center justify-center rounded-[14px] text-base font-semibold text-white no-underline"
+            >
+              {{ t('friendInvite.beta.action') }}
+            </NuxtLink>
           </div>
         </template>
         <template v-else>

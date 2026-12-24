@@ -11,6 +11,12 @@ describe('friend invitation page', () => {
     expect(wrapper.text()).toContain('alex-7Q4K')
   })
 
+  it('leads to the beta sign-up while the app is not on the stores', async () => {
+    const wrapper = await mountSuspended(FriendPage, { route: '/fr/friend/alex-7Q4K' })
+
+    expect(wrapper.find('a[href$="#beta"]').exists()).toBe(true)
+  })
+
   it('explains that a malformed link does not work', async () => {
     const wrapper = await mountSuspended(FriendPage, { route: '/fr/friend/a' })
 
